@@ -4,14 +4,15 @@ const S=path.join(__dirname,'../src'),rd=f=>fs.readFileSync(path.join(S,f),'utf8
 const rgl=fs.readFileSync(path.join(__dirname,'../src/moteur.js'),'utf8'),app=rd('app.js');
 const files=fs.readdirSync(S).filter(f=>/^course\d+\.js$/.test(f));
 const ctx={console,OUT:[],EXO:[],COMPILE_WARN:[],ERR:[]};vm.createContext(ctx);
-vm.runInContext(rgl+rd('lessons.js')+files.map(rd).join('\n')+rd('debut.js')+rd('club.js')+rd('expert.js')+app.slice(0,app.indexOf('/* ============ UTILITAIRES'))+`
+vm.runInContext(rgl+rd('lessons.js')+files.map(rd).join('\n')+rd('debut.js')+rd('club.js')+rd('expert.js')+rd('maitre.js')+app.slice(0,app.indexOf('/* ============ UTILITAIRES'))+`
 const two=f=>/K/.test(f.split(' ')[0])&&/k/.test(f.split(' ')[0]);
 const add=(id,d,label,a,b)=>{if(two(a)&&two(b))OUT.push({id,d,label,a,b,over:!new Engine(b).hasLegal()});};
-const parts=[];for(const k in COURSE)COURSE[k].parts.forEach(P=>parts.push(P));DEBUT.concat(CLUB,EXPERT).forEach(c=>c.parts.forEach(P=>parts.push(P)));
+const parts=[];for(const k in COURSE)COURSE[k].parts.forEach(P=>parts.push(P));DEBUT.concat(CLUB,EXPERT,MAITRE).forEach(c=>c.parts.forEach(P=>parts.push(P)));
 parts.forEach(P=>{try{compilePart(P,1,{n:0}).forEach(f=>{if(f.kind==='move'){if(!P.solo)add(P.id,f.depth,f.label,f.fenBefore,f.fen);}});}catch(e){ERR.push(P.id+' '+e.message);}
  (P.exos||[]).forEach((x,i)=>{const id=P.id+'.e'+(i+1);
   if(x.k==='coup'){const e=new Engine(x.fen);if(x.sol[0]==='#'){let n=0;for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(e.b[r][c]&&e.color(e.b[r][c])===e.turn)for(const m of e.legalMoves(r,c))if(e.san(r,c,m).endsWith('#'))n++;if(!n)ERR.push(id+' aucun mat');}
    else{const fs=x.sol.map(s=>{const m=findSan(e,s);if(!m){ERR.push(id+' illégal '+s);return null;}const c=e.clone();c.doMove(m.r,m.c,m.m);return c.fen();}).filter(Boolean);if(two(x.fen))EXO.push({id,fen:x.fen,sol:x.sol,after:fs});}}
+  if(x.k==='maitre'){const M=compilePart(P,1,{n:0}).filter(f=>f.kind==='move'&&f.depth===0),i=M.findIndex(f=>f.label.startsWith(x.de));if(i<0||(M[i].white?'w':'b')!==x.side)ERR.push(id+' départ introuvable '+x.de);}
   if(x.k==='suite'){const e=new Engine(x.fen);x.line.forEach(s=>{const m=findSan(e,s);if(!m){ERR.push(id+' illégal '+s);return;}if((/#/.test(s))!==(m.san.endsWith('#')))ERR.push(id+' mat? '+s+' '+m.san);add(id,0,frSan(m.san),e.fen(),(e.doMove(m.r,m.c,m.m),e.fen()));});}
   if(x.k==='mater'||x.k==='tenir')EXO.push({id,fen:x.fen,sol:[],after:[],but:x.k,side:x.side||new Engine(x.fen).turn});
   if(x.k==='etoiles'){let pos=x.p;const e=new Engine(x.fen);for(const t of x.s){const seen=new Map([[pos,0]]),q=[[pos,e.fen()]];let ok=null;while(q.length&&!ok){const [p,f]=q.shift();const E=new Engine(f);E.turn='w';const [r,c]=rc(p);for(const m of E.legalMoves(r,c)){const to=sq(m[0],m[1]);if(seen.has(to))continue;const G=new Engine(f);G.turn='w';G.doMove(r,c,m);seen.set(to,1);if(to===t){ok=G.fen();break;}q.push([to,G.fen()]);}}if(!ok){ERR.push(id+' étoile inaccessible '+t);break;}pos=t;e.load(ok);}}

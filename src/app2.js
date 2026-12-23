@@ -247,6 +247,7 @@ async function nextExo(){
   }
   else if(e.k==='mater'){startMater(e,tok);}
   else if(e.k==='tenir'){startTenir(e,tok);}
+  else if(e.k==='maitre'){startMaitre(e,tok);}
   else if(e.k==='pb'){
     let k=0,good=0;const used=new Set();
     const one=()=>{let p,g=0;do{p=pickPz(e.th,Math.min(e.max-150,Math.max(e.min||450,PS.r)),200,e.max);}while(used.has(p.id)&&++g<30);used.add(p.id);
@@ -265,6 +266,23 @@ function startMater(e,tok){
     B.can=true;bDraw();ask();}});bDraw();
   const ask=(x,stop)=>{if(stop)B.can=false;say(exoTag(),'Mate le roi',(x||'')+'<p>'+e.q+'</p><p class="tipline">Coups joués : '+n+'</p>','',[['↺ Recommencer',()=>nextExo(),!!stop],['Passer',()=>exoNext(false,'Tu pourras y revenir. C’est un exercice à refaire jusqu’à ce qu’il devienne facile.')]]);};ask();
   if(noirs)SF.go(e.fen,{ms:300}).then(async a=>{if(X.token!==tok)return;await bPlay(a.best);if(X.token!==tok)return;B.can=true;bDraw();ask();}).catch(()=>ask('<p class="fd bad">Moteur indisponible.</p>',1));
+}
+/* deviner les coups du vainqueur : 3 points pour le même coup, 2 ou 1 pour un coup presque aussi bon selon le moteur */
+function startMaitre(e,tok){
+  const M=X.P.frames.filter(f=>f.kind==='move'&&f.depth===0);let i=M.findIndex(f=>f.label.startsWith(e.de)),k=0,pts=0;
+  const ask=()=>{B.can=true;bDraw();say(exoTag(),'Devine le coup '+(k+1)+' / '+e.n,(k?'':'<p>'+e.q+' Un seul essai par coup : réfléchis comme en partie.</p>')+(i>0?'<p>L’adversaire a joué <b>'+M[i-1].label+'</b>.</p>':'')+'<p class="tipline">Points : '+pts+' / '+k*3+'. Même coup que le champion : 3. Coup presque aussi fort : 1 ou 2.</p>','',[['Je ne sais pas',()=>show(null)]]);};
+  const show=async u=>{
+    if(!B.can&&u===null)return;B.can=false;const f=M[i],same=u&&u.slice(0,4)===f.from+f.to;let p=same?3:0,t='';
+    if(u&&!same){const san=uciSan(f.fenBefore,[u])[0];say(exoTag(),'Je compare…','<p>'+san+'</p>','');
+      try{const x=B.eng.clone(),y=findUci(x,u);x.doMove(y.r,y.c,y.m);const mat=!x.hasLegal()&&x.inCheck(x.turn);
+        const a=await SF.go(f.fenBefore,{ms:450}),b=x.hasLegal()?await SF.go(x.fen(),{ms:450}):null;if(X.token!==tok)return;
+        const loss=mat?0:b?cpOf(a[0])+cpOf(b[0]):999;p=loss<=35?2:loss<=90?1:0;t='Tu proposais <b>'+san+'</b> : '+(p===2?'aussi bon selon le moteur.':p===1?'jouable, un peu moins précis.':'nettement moins bon'+(b?' : la réponse serait <b>'+uciSan(x.fen(),b[0].pv,1)[0]+'</b>.':'.'));}catch(err){t='Moteur indisponible pour comparer.';}}
+    pts+=p;k++;await bPlay(f.from+f.to+(/=([DTFC])/.test(f.san)?{D:'q',T:'r',F:'b',C:'n'}[f.san.match(/=([DTFC])/)[1]]:''),same?160:480);if(X.token!==tok)return;B.arrows=f.arrows;B.marks=f.marks;bDraw();
+    const last=k>=e.n||i+2>=M.length;
+    say(exoTag(),same?'✓ Comme le champion !':'Il a joué '+f.label,'<p class="fd '+(p>=2?'good':p?'info':'bad')+'">+'+p+' point'+(p>1?'s':'')+(t?'. '+t:'')+'</p>'+(f.comment?'<p>'+f.comment+'</p>':''),p>=2?'k-good':'',[[last?'Résultat →':'Coup suivant →',async()=>{
+      if(last){exoNext(pts>=k*1.5,'<b>'+pts+' points sur '+k*3+'.</b> '+(pts>=k*2?'Remarquable : tu penses déjà dans la même direction.':pts>=k*1.5?'Très bien, plus de la moitié des points.':pts>=k?'Honorable : ces coups sont parmi les plus difficiles jamais joués.':'Normal pour un premier essai. Relis la leçon, puis recommence dans une semaine.'));return;}
+      document.querySelectorAll('#cbody button').forEach(b=>b.disabled=true);const g=M[i+1];await bPlay(g.from+g.to);if(X.token!==tok)return;i+=2;ask();},1]]);};
+  bReset({eng:new Engine(M[i].fenBefore),orient:e.side,last:i?[M[i-1].from,M[i-1].to]:null,onMove:show});ask();
 }
 /* tenir la nulle : perdu si le moteur obtient une position clairement gagnante ou mate */
 function startTenir(e,tok){
@@ -474,7 +492,7 @@ const LEVELS=[
  {n:2,t:'Intermédiaire',e:'environ 800 à 1400 Elo',d:'Le système de Nimzowitsch : développement, colonnes ouvertes, clouage, pion passé, jeu de position.',but:'Avoir un plan à chaque coup.'},
  {n:3,t:'Joueur de club',e:'environ 1400 à 1800 Elo',d:'Le calcul, les finales exactes, ton répertoire (italienne avec les Blancs, 1...e5 et 1...d5 avec les Noirs) et les structures de pions.',but:'Calculer quatre coups, et ne plus gâcher une finale gagnée.'},
  {n:4,t:'Expert',e:'environ 1800 à 2200 Elo',d:'Attaque sur le roque, sacrifices à long terme, déséquilibres, finales techniques, et l’analyse de tes propres parties.',but:'Juger une position, et apprendre seul de chaque partie.'},
- {n:5,t:'Maître',e:'2200 Elo et plus',todo:['Prophylaxie et restriction au plus haut niveau','Préparation d’ouverture personnelle','Étude de parties de champions du monde','Compétition régulière avec un entraîneur']}];
+ {n:5,t:'Maître',e:'à partir de 2200 Elo',d:'Six parties de champions du monde, la défense, les études immortelles, le mat fou et cavalier, et la préparation des tournois.',but:'Penser comme un maître. Le niveau lui-même se gagne ensuite en tournoi.'}];
 const today=()=>new Date().toLocaleDateString('fr-CA');
 let DY=loadK('nimzo_day_v1',{});if(DY.d!==today())DY={d:today(),streak:DY.streak||0,lastd:DY.d,pz:0,cours:0,jeu:0};
 function dayDone(k){if(DY.d!==today())DY={d:today(),streak:DY.streak||0,lastd:DY.d,pz:0,cours:0,jeu:0};

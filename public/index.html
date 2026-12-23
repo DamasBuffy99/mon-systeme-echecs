@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Apprendre les échecs pas à pas, du débutant au niveau expert : cours commentés, exercices, problèmes et parties avec un coach.">
+<meta name="description" content="Apprendre les échecs pas à pas, du débutant au niveau maître : cours commentés, exercices, problèmes et parties avec un coach.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23262420'/%3E%3Ctext x='32' y='49' font-size='46' text-anchor='middle' fill='%23c9a14a'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
 <title>Mon Système — École d'échecs de Nimzowitsch</title>
 <style>
@@ -2730,6 +2730,140 @@ const EXPERT=[
    {c:"<b>Mesure tes progrès sur trois mois</b>, jamais sur une semaine. Un classement monte par paliers : les plateaux font partie du chemin."}],
   outro:"Tu as maintenant la méthode, les outils et le programme. Le reste s'écrit partie après partie.",
   exos:[{k:'qcm',q:"Tu as 30 minutes aujourd'hui. Quel est le meilleur choix ?",o:["15 minutes de problèmes, puis analyser ta dernière partie","Six parties en 3 minutes","Apprendre une nouvelle ouverture"],ok:0,why:"Calcul et analyse : les deux activités les plus rentables."},{k:'pb',th:'mix',n:12,min:1600,max:2400,q:"Examen du niveau Expert : douze problèmes, sans indication de thème."}]}
+ ]}
+];
+
+/* ============ NIVEAU 5 : MAÎTRE ============ (même format que club.js)
+   Exercice en plus : {k:'maitre',side:'w',de:'24.',n:8}  deviner les coups du vainqueur à partir d'un coup donné */
+const MAITRE=[
+{title:'Prophylaxie et restriction',
+ intro:"Au plus haut niveau, on ne gagne pas en attaquant plus fort, mais en <b>enlevant à l'adversaire tout ce qu'il voudrait faire</b>. Deux chefs-d'œuvre, à cinquante ans d'écart : Karpov, puis Nimzowitsch lui-même.",
+ parts:[
+ {id:'n5a1',title:'Karpov – Unzicker, 1974 : fermer pour mieux ouvrir',goal:'Voir comment un seul coup prépare vingt coups de domination.',fen:START,orient:'w',side:'w',
+  intro:"Olympiade de Nice, 1974. Anatoli Karpov, futur champion du monde, affronte la défense Tchigorine : <b>celle de ton répertoire avec les Noirs</b> (partie C5.2). Regarde comment on la met sous pression. Avant chaque coup blanc, demande-toi : « que veulent les Noirs ? »",
+  line:['e4','e5','Nf3','Nc6','Bb5','a6','Ba4','Nf6','O-O','Be7','Re1','b5','Bb3','d6','c3','O-O','h3','Na5','Bc2','c5','d4','Qc7','Nbd2',{m:'Nc6',c:"Demande aux Blancs ce qu'ils font au centre."},{m:'d5',c:"Karpov <b>ferme</b> le centre. Il gagne de l'espace : les pièces noires auront moins de cases.",marks:['d5:g'],rule:{t:'L’espace se convertit lentement',x:"Avec plus d'espace, garde les pièces et ne te presse pas : c'est l'adversaire qui étouffe."}},{m:'Nd8',c:""},{m:'a4',c:"Attaque à l'aile dame, où les Noirs ont avancé leurs pions.",arrows:['a4b5:r']},'Rb8','axb5','axb5',{m:'b4',c:"Fixe le pion b5 et retire la case c5 aux Noirs."},'Nb7','Nf1','Bd7','Be3','Ra8','Qd2','Rfc8','Bd3','g6','Ng3','Bf8',{m:'Ra2',c:"Prépare le doublement sur la colonne a.",arrows:['a2a8:r']},'c4','Bb1',
+   {m:'Qd8',c:"Les Noirs sont prêts : si les tours s'échangent sur la colonne a, leur position étroite <b>devient facile à jouer</b>. Que faire ?",arrows:['a8a2:y']},
+   {m:'Ba7!!',c:"<b>Le coup le plus célèbre de Karpov.</b> Le fou bouche la colonne… que les Blancs voulaient ouvrir ! Mais les Noirs ne peuvent plus échanger les tours, et les Blancs vont doubler <b>tranquillement derrière</b>. La colonne s'ouvrira quand <b>eux</b> l'auront décidé.",arrows:['e3a7:g','a2a1:b'],marks:['a7:g'],rule:{t:'Empêcher l’échange qui soulage',x:"L'adversaire à l'étroit veut échanger. Demande-toi quel échange le soulagerait, et empêche-le."}},
+   {m:'Ne8',c:""},{m:'Bc2',c:""},{m:'Nc7',c:""},{m:'Rea1',c:"Les tours sont doublées. Les Noirs ne pourront <b>plus jamais</b> quitter l'aile dame.",arrows:['a1a7:g']},'Qe7',{m:'Bb1',c:"Rien ne presse."},'Be8',
+   {m:'Ne2',c:"Et maintenant, l'<b>autre aile</b> ! Les pièces noires sont attachées à la colonne a : personne ne défendra le roi.",arrows:['f2f4:b'],rule:{t:'Le principe des deux faiblesses',x:"Une seule faiblesse se défend. Attache l'adversaire à la première, puis crées-en une seconde à l'autre bout de l'échiquier."}},
+   'Nd8','Nh2','Bg7',{m:'f4',c:"Le second front est ouvert."},{m:'f6?!',c:"Le moteur préférait ...exf4, pour respirer."},{m:'f5',c:"On étouffe encore."},{m:'g5?',c:"Les Noirs ferment tout… et abandonnent pour toujours les cases blanches g6 et h5.",marks:['g6:r','h5:r']},
+   {m:'Bc2!',c:"Le « mauvais » fou part vers <b>h5</b>.",arrows:['c2d1:b','d1h5:b']},'Bf7','Ng3','Nb7','Bd1','h6','Bh5',{m:'Qe8',c:"Les Noirs veulent échanger les fous…"},'Qd1','Nd8','Ra3','Kf8','R1a2',{m:'Kg8',c:"Les Noirs ne peuvent que faire des allers-retours. Karpov améliore chaque pièce."},'Ng4','Kf8','Ne3','Kg8',{m:'Bxf7+',c:"… Karpov choisit <b>son</b> moment."},'Nxf7','Qh5','Nd8','Qg6','Kf8',
+   {m:'Nh5',c:"<b>Les Noirs abandonnent.</b> Aucune combinaison dans toute la partie : seulement des possibilités retirées, l'une après l'autre.",marks:['g7:r']}],
+  outro:"Avec les Noirs dans cette structure, retiens la leçon inverse : cherche à temps l'échange des tours ou ...exf4. Une fois étouffé, il est trop tard.",
+  exos:[{k:'maitre',side:'w',de:'21.',n:9,q:'Tu joues Karpov, à partir du 21e coup.'},{k:'qcm',q:"Pourquoi 24.Fa7 et non 24.Txa8 ?",o:["L'échange des tours soulagerait les Noirs, à l'étroit","24.Txa8 perd une pièce","Pour attaquer la dame"],ok:0,why:"On garde les pièces quand on a l'espace."}]},
+ {id:'n5a2',title:'Sämisch – Nimzowitsch, 1923 : l’immortelle du zugzwang',goal:'Boucler la boucle avec l’auteur de Mon Système.',fen:START,orient:'b',side:'b',
+  intro:"Copenhague, 1923. La partie la plus célèbre de l'homme dont ce site porte les idées. À la fin, l'échiquier est plein de pièces… et les Blancs <b>n'ont plus un seul bon coup</b>. Tu joues les <b>Noirs</b>.",
+  line:['d4','Nf6','c4','e6','Nf3','b6','g3','Bb7','Bg2','Be7','Nc3','O-O','O-O','d5','Ne5',{m:'c6',c:"On <b>surprotège</b> d5 (partie 9.1). C'est le système en action."},{m:'cxd5?!',c:"Relâche la pression."},'cxd5','Bf4',{m:'a6!',c:"Prépare ...b5 : l'aile dame va servir de socle.",rule:{t:'Chaque pion prépare une case',x:"...a6 et ...b5 gagnent de l'espace et préparent un avant-poste en c4. Une poussée doit toujours avoir une case en vue."}},'Rc1','b5','Qb3',{m:'Nc6',c:"Ne craint pas les doublements de pions : il échangera le fort cavalier e5."},'Nxc6','Bxc6','h3','Qd7',{m:'Kh2',c:"Un coup sans plan. Contre Nimzowitsch, c'est cher payé."},{m:'Nh5!',c:"Attaque le fou et prépare ...f5.",arrows:['h5f4:r','f7f5:b']},'Bd2',{m:'f5',c:"Verrouille e4. La colonne f s'ouvrira."},'Qd1',{m:'b4!',c:"Chasse le cavalier vers sa case de départ.",arrows:['b4c3:r']},{m:'Nb1',c:"",marks:['b1:r']},{m:'Bb5',c:"Le fou prend la diagonale a6–f1. Les cases se ferment une à une.",arrows:['b5e2:r']},'Rg1','Bd6',
+   {m:'e4?',c:"Les Blancs, à l'étroit, attaquent le cavalier h5 par la dame. Ils pensent gagner une pièce."},
+   {m:'fxe4!!',c:"<b>Prends-la !</b>",arrows:['f8f2:r']},{m:'Qxh5',c:""},
+   {m:'Rxf2',c:"Contre une pièce : deux pions, la 2e rangée, et une position totalement <b>paralysée</b>.",arrows:['f2g2:r','f2b2:r'],rule:{t:'Compter les pièces qui jouent',x:"La dame, les tours, le cavalier et les fous blancs n'ont presque aucune case. Une pièce qui ne bouge pas ne compte pas."}},
+   'Qg5','Raf8','Kh1','R8f5','Qe3',{m:'Bd3',c:"Enferme la dame. Menace ...Te2, qui la gagne.",arrows:['f2e2:r'],marks:['e3:r']},'Rce1',
+   {m:'h6!!',c:"<b>Un petit coup de pion, et les Blancs abandonnent.</b> Il retire la case g5 à la dame, ce qui prépare ...T5f3. Et surtout, <b>c'est aux Blancs de jouer</b> : chaque coup possible perd du matériel. On discute encore pour savoir si c'est un zugzwang « pur », puisqu'il y a aussi une menace, mais la paralysie est totale.",marks:['h6:g'],rule:{t:'Le zugzwang, aboutissement de la restriction',x:"Quand l'adversaire n'a plus de coup utile, n'attaque pas : passe-lui le trait."}}],
+  outro:"Surprotection, avant-poste, restriction, blocus, zugzwang : toutes les notions du niveau 2, réunies dans une seule partie. La boucle est bouclée.",
+  exos:[{k:'maitre',side:'b',de:'15...',n:11,q:'Tu joues Nimzowitsch, à partir du 15e coup.'},{k:'pb',th:'quietMove',n:5,min:1800,max:2700,q:"Des coups tranquilles, de niveau maître."}]}
+ ]},
+
+{title:'Calcul et imagination',
+ intro:"Trois combinaisons parmi les plus célèbres de l'histoire. Ne les regarde pas comme des miracles : à chaque fois, un <b>indice précis</b> dans la position disait qu'il fallait chercher. C'est cet indice qu'il faut apprendre à voir.",
+ parts:[
+ {id:'n5b1',title:'Botvinnik – Capablanca, 1938 : dévier la dame',goal:'Transformer un pion passé en victoire.',fen:START,orient:'w',side:'w',
+  intro:"Tournoi AVRO, 1938. Le jeune Botvinnik contre l'ancien champion du monde. C'est la défense <b>Nimzo-indienne</b> (partie 4.1). Thème stratégique : les Noirs prennent un pion à l'aile dame, les Blancs <b>avancent au centre</b>. Qui aura raison ?",
+  line:['d4','Nf6','c4','e6','Nc3','Bb4','e3','d5','a3','Bxc3+','bxc3','c5','cxd5','exd5','Bd3','O-O',{m:'Ne2',c:"En e2 et non en f3 : il laisse le pion f libre pour <b>f3 et e4</b>.",arrows:['f2f3:b','e3e4:b'],rule:{t:'Placer ses pièces selon les pions',x:"Demande-toi quelle poussée tu prépares, puis place tes pièces pour ne pas la gêner."}},'b6','O-O',{m:'Ba6',c:"Échange le fou des cases blanches."},'Bxa6','Nxa6','Bb2','Qd7','a4','Rfe8','Qd3',{m:'c4?!',c:"Ferme l'aile dame… et relâche toute pression sur le centre blanc.",marks:['d4:g']},'Qc2','Nb8','Rae1','Nc6','Ng3',{m:'Na5?',c:"Les Noirs vont gagner le pion a4. Le moteur préférait ...Ce4, qui freinait le centre."},{m:'f3!',c:"Botvinnik abandonne le pion a4 sans hésiter.",arrows:['e3e4:g']},'Nb3',{m:'e4',c:"Le centre roule.",marks:['d4:g','e4:g']},'Qxa4','e5','Nd7','Qf2','g6','f4','f5','exf6','Nxf6',{m:'f5',c:"Ouvre la colonne f. La dame et le cavalier noirs sont à l'autre bout du monde.",marks:['a4:r','b3:r'],rule:{t:'Où sont les pièces adverses ?',x:"Avant d'attaquer, compte les pièces adverses qui ne peuvent pas revenir. Ici, deux pièces noires regardent la partie de loin."}},'Rxe1','Rxe1','Re8',{m:'Re6!',c:"Offre un échange qui crée un <b>pion passé</b> en e6."},'Rxe6','fxe6','Kg7','Qf4','Qe8','Qe5',{m:'Qe7',c:"Capablanca <b>bloque</b> le pion avec sa dame. Tout tient… sauf si l'on dévie la bloqueuse. <b>Cherche avant de continuer.</b>",marks:['e6:g','e7:r']},
+   {m:'Ba3!!',c:"Le fou se sacrifie pour <b>attirer la dame</b> loin de e7.",arrows:['a3e7:r'],rule:{t:'L’indice : une pièce surchargée',x:"La dame noire bloque le pion ET protège f6. Quand une pièce a deux tâches, cherche comment la forcer à en abandonner une."}},'Qxa3',
+   {m:'Nh5+!!',c:"Second sacrifice, pour ouvrir la case g5 à la dame.",arrows:['h5g7:r','e5g5:b']},'gxh5','Qg5+','Kf8','Qxf6+',{m:'Kg8',c:"Une pièce et un pion de moins. Mais regarde le pion e6."},{m:'e7!',c:"Il menace de faire dame. Il ne reste aux Noirs que des échecs… et Botvinnik avait calculé <b>tout le voyage du roi</b>.",arrows:['e7e8:g']},'Qc1+','Kf2','Qc2+','Kg3','Qd3+','Kh4','Qe4+',{m:'Kxh5',c:"Le roi se met à l'abri… au milieu de l'échiquier."},'Qe2+','Kh4','Qe4+',{m:'g4',c:""},'Qe1+',{m:'Kh5',c:"<b>Plus d'échecs.</b> Les Noirs abandonnent. Botvinnik avait dû voir cette position dès 30.Fa3.",marks:['h5:g','e7:g']}],
+  outro:"L'indice était stratégique : un pion passé, bloqué par une pièce qui avait deux tâches. La beauté est venue ensuite.",
+  exos:[{k:'maitre',side:'w',de:'24.',n:11,q:'Tu joues Botvinnik, à partir du 24e coup.'},{k:'pb',th:'deflection',n:5,min:1900,max:2700,q:"Déviations de niveau maître."}]},
+ {id:'n5b2',title:'Byrne – Fischer, 1956 : la partie du siècle',goal:'Comprendre qu’une dame se compense par la coordination.',fen:START,orient:'b',side:'b',
+  intro:"New York, 1956. Bobby Fischer a <b>treize ans</b>. Il joue les <b>Noirs</b> contre l'un des meilleurs joueurs américains. L'indice, cette fois : <b>le roi blanc n'a pas roqué</b>.",
+  line:['Nf3','Nf6','c4','g6','Nc3','Bg7','d4','O-O','Bf4','d5','Qb3','dxc4','Qxc4','c6','e4','Nbd7','Rd1','Nb6',{m:'Qc5',c:"Troisième coup de dame."},'Bg4',{m:'Bg5?',c:"Deuxième coup du fou, roi toujours en e1. Les Blancs jouent avec le feu.",marks:['e1:r']},
+   {m:'Na4!!',c:"Un cavalier en prise, attaqué par un autre cavalier ! Si Cxa4, alors ...Cxe4 attaque dame et fou, et ouvre la colonne e sur le roi.",arrows:['a4c5:r','a4c3:r','f6e4:b'],rule:{t:'L’indice : le roi au centre',x:"Roi non roqué et colonne e qui peut s'ouvrir : examine tous les coups qui l'ouvrent, même ceux qui coûtent une pièce."}},'Qa3','Nxc3','bxc3',{m:'Nxe4!',c:"La colonne e s'ouvre."},'Bxe7','Qb6','Bc4','Nxc3!',{m:'Bc5',c:"Attaque la dame et la tour f8."},{m:'Rfe8+',c:""},{m:'Kf1',c:"Les Blancs pensent avoir survécu : la dame b6 est attaquée, le cavalier c3 aussi."},
+   {m:'Be6!!',c:"<b>Fischer laisse sa dame.</b> Ce n'est pas un pari : tout le reste est calculé.",arrows:['e6c4:r'],marks:['b6:y'],rule:{t:'Une dame contre une équipe',x:"Tour, deux fous et des pions bien coordonnés valent mieux qu'une dame seule, surtout contre un roi exposé."}},
+   {m:'Bxb6',c:""},{m:'Bxc4+',c:"Et voici le <b>moulin</b> (partie 8.1), cette fois avec un cavalier et un fou."},'Kg1','Ne2+','Kf1',{m:'Nxd4+',c:"Un pion au passage.",arrows:['c4f1:r']},'Kg1','Ne2+','Kf1',{m:'Nc3+',c:""},'Kg1',{m:'axb6',c:"Fischer reprend enfin le fou, et attaque la dame a3."},'Qb4','Ra4','Qxb6',{m:'Nxd1',c:"Tour, deux fous et un pion pour la dame. Et les pièces blanches ne jouent pas.",marks:['h1:r']},'h3','Rxa2','Kh2','Nxf2','Re1','Rxe1','Qd8+','Bf8','Nxe1',{m:'Bd5',c:"Tout est protégé, tout attaque. La dame blanche est seule."},'Nf3','Ne4','Qb8','b5','h4','h5','Ne5','Kg7',{m:'Kg1',c:"La chasse finale commence."},'Bc5+','Kf1','Ng3+','Ke1','Bb4+','Kd1','Bb3+','Kc1','Ne2+','Kb1','Nc3+','Kc1',{m:'Rc2#',c:"<b>Tc2#</b>. Quatre pièces noires, chacune indispensable. La dame blanche regarde depuis b8.",marks:['b8:y']}],
+  outro:"Le sacrifice de dame est célèbre, mais la partie s'est jouée avant : les Blancs avaient joué trois coups de dame et deux coups de fou avant de roquer. Tu connais cette faute depuis le chapitre D7.",
+  exos:[{k:'maitre',side:'b',de:'11...',n:9,q:'Tu joues Fischer, à partir du 11e coup.'},{k:'pb',th:'doubleCheck',n:4,min:1800,max:2700,q:"Échecs doubles de niveau maître."}]},
+ {id:'n5b3',title:'Kasparov – Topalov, 1999 : la chasse au roi',goal:'Pousser l’imagination au-delà du calcul complet.',fen:START,orient:'w',side:'w',
+  intro:"Wijk aan Zee, 1999. Souvent citée comme la plus belle partie de Garry Kasparov. Le roi noir va traverser l'échiquier, de b8 à d1. Personne ne pouvait tout calculer : Kasparov a suivi <b>l'activité de ses pièces</b>.",
+  line:['e4','d6','d4','Nf6','Nc3','g6','Be3','Bg7','Qd2','c6','f3','b5','Nge2','Nbd7','Bh6','Bxh6','Qxh6','Bb7','a3','e5','O-O-O','Qe7','Kb1','a6','Nc1','O-O-O','Nb3','exd4','Rxd4','c5','Rd1','Nb6',{m:'g3',c:"Le fou ira en h3, sur la diagonale du roi.",arrows:['f1h3:b','h3c8:b']},'Kb8','Na5','Ba8','Bh3','d5','Qf4+','Ka7','Rhe1','d4',{m:'Nd5',c:"Ouvre la colonne e."},'Nbxd5','exd5',{m:'Qd6',c:"Les Noirs semblent solides : ils menacent de prendre d5."},
+   {m:'Rxd4!!',c:"<b>L'étincelle.</b> L'indice : <b>le roi noir n'a aucun défenseur</b>, et toutes les pièces blanches sont actives.",arrows:['d4a4:b','e1e7:b'],rule:{t:'L’activité justifie la recherche',x:"Toutes tes pièces actives, roi adverse sans défenseur : c'est le signal pour chercher un sacrifice, même sans tout voir."}},
+   {m:'cxd4?',c:"L'erreur : il fallait <b>refuser</b>. Le moteur donne 24...Rb6, avec une position tenable. Même un grand maître a voulu voir la réponse."},
+   {m:'Re7+!!',c:"Seconde tour offerte. La dame ne peut pas la prendre sans permettre Dxd4+ et une attaque de mat.",arrows:['e7a7:r']},{m:'Kb6',c:"Le roi sort."},'Qxd4+','Kxa5','b4+','Ka4',{m:'Qc3',c:"Menace Db3, mat. Les Noirs doivent réagir tout de suite.",arrows:['c3b3:r'],marks:['a4:r']},'Qxd5','Ra7','Bb7','Rxb7',{m:'Qc4',c:"Propose l'échange des dames…"},{m:'Qxf6',c:"… refusé.",rule:{t:'En attaque, garde les dames',x:"Roi adverse exposé : l'échange des dames est presque toujours le rêve du défenseur."}},{m:'Kxa3?',c:"La dernière erreur. 31...Td1+ ! résistait."},'Qxa6+','Kxb4',{m:'c3+!',c:"Un pion sacrifié pour ouvrir la dernière ligne."},'Kxc3','Qa1+','Kd2','Qb2+',{m:'Kd1',c:"Le roi noir est sur la <b>première rangée</b> blanche."},
+   {m:'Bf1!!',c:"Un coup <b>silencieux</b>, en pleine chasse. Si la dame prend le fou, Dc2+ gagne.",arrows:['f1c4:r'],rule:{t:'Le coup calme dans la tempête',x:"Au milieu d'une attaque, ne cherche pas que des échecs : le coup décisif est souvent une petite menace silencieuse."}},'Rd2',{m:'Rd7!!',c:"Encore ! La tour vise la tour d2, clouée à la défense."},'Rxd7','Bxc4','bxc4','Qxh8',{m:'Rd3',c:"La fumée se dissipe : dame contre tour."},'Qa8','c3','Qa4+','Ke1','f4','f5','Kc1','Rd2',{m:'Qa7',c:"<b>Les Noirs abandonnent.</b>"}],
+  outro:"Kasparov n'a pas tout calculé, personne ne le peut. Il a vu que ses pièces étaient toutes meilleures, et il a fait confiance à cette supériorité, <b>en vérifiant chaque étape</b>.",
+  exos:[{k:'maitre',side:'w',de:'24.',n:15,q:'Tu joues Kasparov, à partir du 24e coup. Les plus grands ont eu du mal : vise un tiers des points.'},{k:'pb',th:'sacrifice',n:5,min:2000,max:2700,q:"Sacrifices de niveau maître."}]}
+ ]},
+
+{title:'La défense au plus haut niveau',
+ intro:"On devient expert en apprenant à attaquer. On devient maître en apprenant à <b>ne pas perdre</b>. Une défense précise vaut autant de points qu'une attaque brillante.",
+ parts:[
+ {id:'n5c1',title:'Capablanca – Marshall, 1918 : le sang-froid',goal:'Réfuter une attaque préparée, coup après coup.',fen:START,orient:'w',side:'w',
+  intro:"New York, 1918. Frank Marshall joue pour la première fois contre Capablanca le gambit qui porte aujourd'hui son nom, <b>l'arme de ton répertoire</b> (leçon E2.1). On raconte qu'il l'avait gardé secret pendant des années. Capablanca doit tout trouver seul, à la pendule.",
+  line:['e4','e5','Nf3','Nc6','Bb5','a6','Ba4','Nf6','O-O','Be7','Re1','b5','Bb3','O-O','c3',{m:'d5',c:"La surprise. Capablanca raconta avoir compris qu'il marchait dans une préparation, et avoir accepté le défi."},'exd5','Nxd5','Nxe5','Nxe5','Rxe5',{m:'Nf6',c:"L'idée d'origine. Marshall trouvera plus tard 11...c6, plus fort, que tu joues aujourd'hui."},'Re1','Bd6','h3',{m:'Ng4',c:"L'attaque se déchaîne.",arrows:['g4f2:r','d6h2:r']},
+   {m:'Qf3!',c:"Ne prend pas : 14.hxg4 ? Dh4 donnerait une attaque très dangereuse. La dame défend <b>et</b> contre-attaque.",arrows:['f3f7:b','f3a8:b'],rule:{t:'Défendre avec des pièces actives',x:"Le meilleur coup défensif défend ET menace. Ne recule que si rien d'autre ne marche."}},'Qh4',{m:'d4!',c:"Il se développe, en plein orage.",arrows:['c1g5:b']},'Nxf2',
+   {m:'Re2!',c:"Froid. 16.Dxf2 laissait filer l'avantage : 16...Fh2+ ! 17.Rf1 Fg3, et les Noirs regagnent la tour. (Mais pas 16...Fg3 ?? tout de suite : 17.Dxf7+ ! mate.)",marks:['f2:y'],rule:{t:'Ne prends pas par réflexe',x:"Face à un sacrifice, demande : qu'est-ce qui se passe si je ne prends pas ? Un coup calme casse souvent toute la combinaison."}},'Bg4','hxg4','Bh2+','Kf1','Bg3',{m:'Rxf2',c:"Il rend du matériel au bon moment."},'Qh1+',{m:'Ke2',c:"Le roi s'en va <b>à pied</b> vers l'aile dame, où il sera en sécurité.",arrows:['e2d3:b','d3c2:b']},'Bxf2','Bd2','Bh4','Qh3','Rae8+','Kd3','Qf1+',{m:'Kc2',c:"Arrivé. L'attaque est finie, et les Blancs ont deux pièces pour une tour.",marks:['c2:g'],rule:{t:'Le roi peut marcher',x:"Un roi attaqué d'un côté est parfois plus sûr de l'autre. Calcule le trajet avant d'avoir à courir."}},'Bf2','Qf3','Qg1',{m:'Bd5',c:"À lui, maintenant. Les pièces blanches se développent avec des menaces."},'c5','dxc5','Bxc5','b4','Bd6',{m:'a4!',c:"Ouvre le jeu à l'aile dame, où il a plus de pièces.",arrows:['a1a6:b']},'a5','axb5','axb4','Ra6','bxc3','Nxc3','Bb4',{m:'b6',c:"Le pion passé décide tout.",arrows:['b6b8:g']},'Bxc3','Bxc3','h6','b7','Re3',{m:'Bxf7+',c:"<b>Marshall abandonne</b> : le mat suit de force. Une défense devenue une attaque."}],
+  outro:"Capablanca a fait trois choses : il n'a pas pris par réflexe, il a rendu du matériel, et il a fait marcher son roi. Retiens-les dans cet ordre.",
+  exos:[{k:'maitre',side:'w',de:'14.',n:10,q:'Tu joues Capablanca, à partir du 14e coup : défends-toi.'},{k:'pb',th:'defensiveMove',n:6,min:1800,max:2700,q:"Un seul coup tient."}]},
+ {id:'n5c2',title:'Les forteresses',goal:'Reconnaître une position imprenable malgré le matériel.',fen:'7k/8/6KP/8/4B3/8/8/8 w - - 0 1',orient:'w',
+  intro:"Une <b>forteresse</b>, c'est une position où l'adversaire a plus de matériel mais <b>ne peut pas progresser</b>. La plus importante à connaître : <b>le mauvais fou</b> avec un pion de bord. Les Blancs ont un fou <b>et</b> un pion contre rien. Gagné ?",marks:['h8:y'],
+  line:[
+   {c:"Le pion se transforme en <b>h8, une case foncée</b>. Le fou blanc est sur cases <b>claires</b> : il ne pourra jamais en chasser le roi.",marks:['h8:r','e4:y'],rule:{t:'Le mauvais fou',x:"Fou + pion de bord : nulle si le fou ne contrôle pas la case de promotion et que le roi défenseur atteint le coin."}},
+   {m:'Bf5',c:"On essaie tout."},{m:'Kg8',c:""},{m:'Be6+',c:""},{m:'Kh8',c:"Toujours le coin."},{m:'h7',c:"<b>Pat.</b> Un fou et un pion de plus : nulle.",marks:['h8:g']},
+   {fen:'7k/8/6KP/8/8/4B3/8/8 w - - 0 1',c:"Même position avec un fou de cases <b>foncées</b>.",marks:['e3:g']},
+   {m:'Bc5',c:"Retire f8 au roi."},{m:'Kg8',c:""},{m:'h7+',c:""},{m:'Kh8',c:""},{m:'Bd4#',c:"Mat. <b>Une seule différence : la couleur du fou.</b>",rule:{t:'Penser à la forteresse dès le milieu de partie',x:"Celui qui défend cherche quelle finale est imprenable, et dirige les échanges vers elle. Celui qui attaque doit l'éviter."}}],
+  outro:"Tu connais maintenant plusieurs forteresses : Philidor, Vancura, le blocus des fous de couleurs opposées, le pat des pions c et f, et le mauvais fou. C'est l'arsenal du défenseur.",
+  exos:[{k:'tenir',fen:'8/8/5k2/8/6KP/3B4/8/8 b - - 0 1',n:14,q:'Un fou et un pion de moins. Va au coin, et tiens la nulle.'},{k:'qcm',q:"Tu as une tour et un pion h contre une tour et un fou de cases claires. L'adversaire propose d'échanger les tours, ce qui te laisserait un pion h contre son fou et son pion a, qui se transforme en a8 (case claire). Que vérifies-tu ?",o:["Si son fou contrôle la case de promotion a8","Le nombre de pions","Si ton roi est roqué"],ok:0,why:"a8 est claire et son fou aussi : ce n'est PAS une forteresse. L'échange serait mauvais pour toi."}]}
+ ]},
+
+{title:'Finales : la précision absolue',
+ intro:"Deux études légendaires pour comprendre ce que « précis » veut dire, et le mat élémentaire le plus difficile, que tout maître doit savoir exécuter.",
+ parts:[
+ {id:'n5d1',title:'Réti et Saavedra : les deux études immortelles',goal:'Découvrir la double intention, et la sous-promotion qui gagne.',fen:'7K/8/k1P5/7p/8/8/8/8 w - - 0 1',orient:'w',
+  intro:"Richard Réti, 1921. Le pion noir court vers la dame, le roi blanc est <b>deux temps trop loin</b>. Ton propre pion ? Le roi noir va le prendre. Tout semble perdu. Applique la règle du carré (partie 7.1)… et sois surpris.",marks:['h5:r','c6:y'],
+  line:[
+   {m:'Kg7!!',c:"Le roi avance <b>en diagonale</b> : il s'approche à la fois du pion h <b>et</b> du pion c. Sur un échiquier, la diagonale n'est pas plus longue que la ligne droite !",arrows:['h8g7:g','g7f6:b','f6e5:b'],rule:{t:'La double intention',x:"Un coup qui poursuit deux buts à la fois gagne un temps que la géométrie ordinaire te refuse."}},
+   {m:'h4',c:""},{m:'Kf6',c:"Toujours les deux buts."},{m:'Kb6',c:"Les Noirs doivent s'occuper du pion c."},
+   {m:'Ke5!',c:"Et maintenant, le roi menace d'aller <b>des deux côtés</b>.",arrows:['e5d6:g','e5f4:g']},
+   {v:"3...Rxc6 — prendre le pion",c:"Les Noirs suppriment le danger.",line:[{m:'Kxc6',c:""},{m:'Kf4',c:"Le roi est dans le carré du pion h : il le rattrape. <b>Nulle.</b>",arrows:['f4g4:g']}],back:"Un pion pris, un pion rattrapé."},
+   {m:'h3',c:"Alors les Noirs courent."},{m:'Kd6',c:"Le roi va de l'autre côté."},{m:'h2',c:""},{m:'c7',c:"Les deux pions font dame l'un après l'autre : <b>nulle</b>. Une position perdue de deux temps, sauvée."},
+   {fen:'8/8/1KP5/3r4/8/8/8/k7 w - - 0 1',c:"Deuxième étude, 1895. On la croyait nulle, jusqu'à ce qu'un prêtre, <b>Fernando Saavedra</b>, trouve un seul coup. Il est resté célèbre pour ce coup-là."},
+   {m:'c7',c:""},{m:'Rd6+',c:""},{m:'Kb5!',c:"Précis : sur la colonne c, la tour irait se placer derrière le pion en d1 puis c1."},{m:'Rd5+',c:""},{m:'Kb4',c:""},{m:'Rd4+',c:""},{m:'Kb3',c:""},{m:'Rd3+',c:""},{m:'Kc2',c:"Plus d'échecs…"},
+   {m:'Rd4!',c:"… mais une ressource géniale : si le pion fait <b>dame</b>, ...Tc4+ force Dxc4, et c'est <b>pat</b> !",marks:['a1:y'],arrows:['d4c4:r']},
+   {m:'c8=R!!',c:"<b>Une tour !</b> Plus de pat. Et une menace : Ta8, mat.",arrows:['c8a8:r'],rule:{t:'Vérifie toutes les promotions',x:"Dame, tour, fou, cavalier : quand le roi adverse est sans case, examine les quatre."}},
+   {m:'Ra4',c:"La seule défense contre le mat."},{m:'Kb3!',c:"Double attaque : la tour a4 <b>et</b> le mat en c1. Les Blancs gagnent.",arrows:['b3a4:r','c8c1:r']}],
+  outro:"Dans les deux cas, le coup gagnant était « impossible » au premier regard. Quand tout semble perdu ou nul, cherche encore une minute.",
+  exos:[{k:'suite',fen:'7K/8/k1P5/7p/8/8/8/8 w - - 0 1',q:'Sauve la partie comme Réti.',line:['Kg7','h4','Kf6','Kb6','Ke5','Kxc6','Kf4'],why:"Le roi est entré dans le carré.",h:"En diagonale, vers les deux pions à la fois."},{k:'suite',fen:'8/8/1KP5/3r4/8/8/8/k7 w - - 0 1',q:'Gagne comme Saavedra.',line:['c7','Rd6+','Kb5','Rd5+','Kb4','Rd4+','Kb3','Rd3+','Kc2','Rd4','c8=R','Ra4','Kb3'],why:"La plus célèbre des sous-promotions.",h:"Descends par la colonne b, et méfie-toi du pat à la fin."},{k:'pb',th:'pawnEndgame',n:5,min:1900,max:2700,q:"Finales de pions de niveau maître."}]},
+ {id:'n5d2',title:'Mater avec le fou et le cavalier',goal:'Exécuter le mat élémentaire le plus difficile.',fen:'6k1/5N2/5K2/5B2/8/8/8/8 w - - 0 1',orient:'w',
+  intro:"Des joueurs titrés l'ont raté en tournoi. Pourtant, tout repose sur <b>trois idées</b> :<br>1. le mat n'est possible que dans un coin <b>de la couleur du fou</b> ;<br>2. le roi noir se réfugie toujours dans le <b>mauvais</b> coin ;<br>3. il faut l'escorter jusqu'à l'autre.",marks:['h8:r','a8:g'],
+  line:[
+   {c:"Fou de cases <b>claires</b> : le bon coin est <b>a8</b> (ou h1). Le roi noir est près de h8, le mauvais. Il va falloir lui faire traverser toute la 8e rangée.",arrows:['g8a8:b'],rule:{t:'Le bon coin',x:"Fou de cases claires : mat en a8 ou h1. Fou de cases foncées : mat en a1 ou h8."}},
+   {m:'Be4',c:"Un coup d'attente utile."},{m:'Kf8',c:"Le roi doit quitter le coin."},{m:'Bh7!',c:"La porte se ferme : plus de retour en g8.",marks:['g8:r']},{m:'Ke8',c:""},
+   {m:'Ne5',c:"Le cavalier commence son célèbre trajet en <b>W</b> : f7–e5–d7–c5–b7. Ses sauts enlèvent exactement les cases que le fou ne contrôle pas.",arrows:['f7e5:g','e5d7:b','d7c5:b','c5b7:b'],rule:{t:'Le W du cavalier',x:"Pour longer la 8e rangée, le cavalier passe par f7, e5, d7, c5, b7. Le roi et le fou ferment le reste."}},
+   {m:'Kd8',c:"Le moment critique : le roi tente de s'échapper."},{m:'Ke6',c:"Le roi blanc l'accompagne."},{m:'Kc7',c:"Il sort ! Pas de panique."},
+   {m:'Nd7!',c:"Le mur est presque complet : le roi et le cavalier gardent les cases foncées, le fou s'occupera des claires.",marks:['b6:g','c5:g']},{m:'Kb7',c:""},{m:'Bd3!',c:"Il ferme la dernière sortie, a6.",arrows:['d3a6:g'],marks:['a6:g']},{m:'Kc6',c:""},{m:'Ba6',c:""},{m:'Kc7',c:"Le roi est repris dans le filet."},{m:'Bb5',c:"",marks:['c6:g']},{m:'Kd8',c:""},{m:'Nb6',c:""},{m:'Kc7',c:""},{m:'Nd5+',c:""},{m:'Kd8',c:""},{m:'Kd6',c:"Trois pièces côte à côte : la cage avance."},{m:'Kc8',c:""},{m:'Ke7',c:""},{m:'Kb7',c:""},{m:'Kd7',c:"Le roi noir n'a plus que le bon coin… pour nous."},{m:'Kb8',c:""},{m:'Ba6',c:"Interdit b7."},{m:'Ka7',c:""},{m:'Bc8',c:""},{m:'Kb8',c:""},{m:'Ne7',c:""},{m:'Ka7',c:""},{m:'Kc7',c:""},{m:'Ka8',c:""},{m:'Bb7+',c:"Avant-dernier coup."},{m:'Ka7',c:""},{m:'Nc6#',c:"<b>Cc6#</b>. Dans le coin clair, comme prévu.",marks:['a7:r']}],
+  outro:"Refais-le contre le moteur jusqu'à y arriver en moins de cinquante coups : au-delà, la partie est déclarée nulle.",
+  exos:[{k:'mater',fen:'1k6/8/1K6/2N5/6B1/8/8/8 w - - 0 1',max:6,q:'Échauffement : le roi est déjà dans le bon coin. Mate en deux coups.'},{k:'mater',fen:'3k4/8/3K4/2N5/4B3/8/8/8 w - - 0 1',max:20,q:'Étape 2 : pousse le roi jusqu’au coin a8.'},{k:'mater',fen:'6k1/5N2/5K2/5B2/8/8/8/8 w - - 0 1',max:50,q:'Le mat complet, depuis le mauvais coin. Pense au W.'}]}
+ ]},
+
+{title:'Préparation et compétition',
+ intro:"Le dernier chapitre ne contient pas de recette secrète. Il explique <b>comment travaillent les joueurs de tournoi</b>, pour que tu puisses continuer sans ce site.",
+ parts:[
+ {id:'n5e1',title:'Préparer une ouverture comme un maître',goal:'Construire ton propre dossier à partir de ton italienne.',fen:START,orient:'w',
+  intro:"Au niveau club, tu apprenais une suite. Un maître construit un <b>dossier</b> : pour chaque réponse adverse, une idée, un plan et une partie modèle. Prenons un exemple réel dans <b>ton</b> italienne : les Noirs jouent <b>...a5</b> au lieu de ...a6.",
+  line:['e4','e5','Nf3','Nc6','Bc4','Bc5','c3','Nf6','d3','d6','O-O',
+   {m:'a5',c:"<b>Question 1 : que gagne ce coup ?</b> De l'espace : b4 devient difficile.<br><b>Question 2 : que perd-il ?</b> La case <b>b5</b> ne pourra plus jamais être contrôlée par un pion a.",marks:['b5:g'],arrows:['a5a4:b'],rule:{t:'Que gagne, que perd ce coup ?',x:"Face à une nouveauté, pose ces deux questions avant d'ouvrir une base de données. Ton plan est souvent dans la réponse à la seconde."}},
+   {m:'Re1',c:"Le plan habituel reste bon."},{m:'Ba7',c:""},{m:'h3',c:""},{m:'h6',c:""},{m:'Nbd2',c:""},{m:'O-O',c:""},{m:'Nf1',c:"La manœuvre que tu connais (leçon C4.1)."},{m:'Be6',c:"Et ici, la différence se voit."},
+   {m:'Bb5!',c:"Contre ...a6, ce coup serait chassé par un pion. Contre ...a5, le fou est <b>installé</b> : il gêne c6 et garde la paire de fous.",arrows:['b5c6:r'],marks:['b5:g'],rule:{t:'Un dossier d’ouverture',x:"Pour chaque variante, note : 1. l'idée adverse ; 2. ta réponse et sa raison ; 3. le plan de milieu de partie ; 4. une partie modèle ; 5. tes propres parties."}},
+   {c:"<b>Ta méthode de travail.</b><br>1. Joue la ligne dix fois en parties lentes.<br>2. Analyse chaque partie avec l'outil du site.<br>3. Note <b>la première position où tu ne savais plus quoi faire</b>.<br>4. Travaille seulement cette position.<br>Ainsi, ton répertoire grandit là où tu en as besoin, et pas ailleurs."}],
+  outro:"Un répertoire de maître n'est pas plus long que le tien : il est mieux <b>compris</b>, et il contient ses propres parties.",
+  exos:[{k:'qcm',q:"L'adversaire joue un coup que tu ne connais pas au 8e coup. Première chose à faire ?",o:["Chercher ce que ce coup gagne et ce qu'il abandonne","Jouer vite pour ne pas montrer ta surprise","Changer de plan"],ok:0,why:"Une case, une diagonale, une protection : tout coup abandonne quelque chose."},{k:'qcm',q:"Quelle position faut-il étudier en priorité ?",o:["La première où tu n'as plus su quoi faire","La plus récente à la mode","Celle du dernier championnat du monde"],ok:0,why:"Ton point faible réel, pas celui des autres."},{k:'pb',th:'opening',n:5,min:1700,max:2700,q:"Erreurs d'ouverture commises par de forts joueurs."}]},
+ {id:'n5e2',title:'Jouer en tournoi, et l’examen final',goal:'Gérer son temps et ses émotions, puis te mesurer.',fen:'r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3',orient:'w',
+  intro:"À niveau égal, les tournois se gagnent sur trois choses qui ne sont pas sur l'échiquier : <b>le temps, la fatigue et l'attitude</b>.",
+  line:[
+   {c:"<b>Le temps.</b> Joue vite ce que tu connais. Réserve ton temps aux <b>deux ou trois moments critiques</b> : échange de dames, changement de structure, sacrifice possible. Garde toujours cinq minutes pour la fin.",rule:{t:'Les moments critiques',x:"Ralentis quand la décision est irréversible : échanger les dames, fermer ou ouvrir le centre, donner du matériel, entrer en finale."}},
+   {c:"<b>Après une erreur.</b> La faute la plus chère est souvent la <b>deuxième</b>. Lève-toi, respire, et évalue la position comme si tu venais de t'asseoir : ce qui était possible avant n'existe plus.",rule:{t:'Oublier la position précédente',x:"Après une erreur, joue la position que tu as, pas celle que tu regrettes."}},
+   {c:"<b>L'attitude.</b> Contre plus fort : joue ton jeu, cherche des positions complexes et ne propose pas nulle par peur. Contre plus faible : ne force rien, laisse-lui le temps de se tromper."},
+   {c:"<b>Le chemin des titres.</b> Un classement FIDE s'obtient en tournoi homologué. Maître FIDE : 2300 Elo. Maître international : 2400 et des normes. Grand maître : 2500 et des normes, obtenues contre de forts joueurs titrés. Aucun site n'y mène seul : il faut des tournois, des années, et presque toujours un entraîneur."}],
+  outro:"Tu as terminé les cinq niveaux. Connaître ces idées n'est pas encore les jouer : reviens aux problèmes, analyse tes parties, et retrouve un vrai échiquier. Bonne route.",
+  exos:[{k:'qcm',q:"Il te reste 20 minutes, et ton adversaire propose l'échange des dames. Que fais-tu ?",o:["Je prends le temps d'évaluer la finale : la décision est irréversible","Je réponds vite pour garder mon temps","J'accepte toujours si j'ai un pion de plus"],ok:0,why:"C'est un moment critique typique."},{k:'pb',th:'mix',n:15,min:1900,max:2700,q:"Examen final : quinze problèmes de niveau maître. Prends tout ton temps."}]}
  ]}
 ];
 
@@ -5756,6 +5890,7 @@ const CHAPTERS=[];
   });
   addLevel(CLUB,'C',3,'Club');
   addLevel(EXPERT,'E',4,'Expert');
+  addLevel(MAITRE,'M',5,'Maître');
 })();
 
 /* ============ ÉTAT ============ */
@@ -6476,6 +6611,7 @@ async function nextExo(){
   }
   else if(e.k==='mater'){startMater(e,tok);}
   else if(e.k==='tenir'){startTenir(e,tok);}
+  else if(e.k==='maitre'){startMaitre(e,tok);}
   else if(e.k==='pb'){
     let k=0,good=0;const used=new Set();
     const one=()=>{let p,g=0;do{p=pickPz(e.th,Math.min(e.max-150,Math.max(e.min||450,PS.r)),200,e.max);}while(used.has(p.id)&&++g<30);used.add(p.id);
@@ -6494,6 +6630,23 @@ function startMater(e,tok){
     B.can=true;bDraw();ask();}});bDraw();
   const ask=(x,stop)=>{if(stop)B.can=false;say(exoTag(),'Mate le roi',(x||'')+'<p>'+e.q+'</p><p class="tipline">Coups joués : '+n+'</p>','',[['↺ Recommencer',()=>nextExo(),!!stop],['Passer',()=>exoNext(false,'Tu pourras y revenir. C’est un exercice à refaire jusqu’à ce qu’il devienne facile.')]]);};ask();
   if(noirs)SF.go(e.fen,{ms:300}).then(async a=>{if(X.token!==tok)return;await bPlay(a.best);if(X.token!==tok)return;B.can=true;bDraw();ask();}).catch(()=>ask('<p class="fd bad">Moteur indisponible.</p>',1));
+}
+/* deviner les coups du vainqueur : 3 points pour le même coup, 2 ou 1 pour un coup presque aussi bon selon le moteur */
+function startMaitre(e,tok){
+  const M=X.P.frames.filter(f=>f.kind==='move'&&f.depth===0);let i=M.findIndex(f=>f.label.startsWith(e.de)),k=0,pts=0;
+  const ask=()=>{B.can=true;bDraw();say(exoTag(),'Devine le coup '+(k+1)+' / '+e.n,(k?'':'<p>'+e.q+' Un seul essai par coup : réfléchis comme en partie.</p>')+(i>0?'<p>L’adversaire a joué <b>'+M[i-1].label+'</b>.</p>':'')+'<p class="tipline">Points : '+pts+' / '+k*3+'. Même coup que le champion : 3. Coup presque aussi fort : 1 ou 2.</p>','',[['Je ne sais pas',()=>show(null)]]);};
+  const show=async u=>{
+    if(!B.can&&u===null)return;B.can=false;const f=M[i],same=u&&u.slice(0,4)===f.from+f.to;let p=same?3:0,t='';
+    if(u&&!same){const san=uciSan(f.fenBefore,[u])[0];say(exoTag(),'Je compare…','<p>'+san+'</p>','');
+      try{const x=B.eng.clone(),y=findUci(x,u);x.doMove(y.r,y.c,y.m);const mat=!x.hasLegal()&&x.inCheck(x.turn);
+        const a=await SF.go(f.fenBefore,{ms:450}),b=x.hasLegal()?await SF.go(x.fen(),{ms:450}):null;if(X.token!==tok)return;
+        const loss=mat?0:b?cpOf(a[0])+cpOf(b[0]):999;p=loss<=35?2:loss<=90?1:0;t='Tu proposais <b>'+san+'</b> : '+(p===2?'aussi bon selon le moteur.':p===1?'jouable, un peu moins précis.':'nettement moins bon'+(b?' : la réponse serait <b>'+uciSan(x.fen(),b[0].pv,1)[0]+'</b>.':'.'));}catch(err){t='Moteur indisponible pour comparer.';}}
+    pts+=p;k++;await bPlay(f.from+f.to+(/=([DTFC])/.test(f.san)?{D:'q',T:'r',F:'b',C:'n'}[f.san.match(/=([DTFC])/)[1]]:''),same?160:480);if(X.token!==tok)return;B.arrows=f.arrows;B.marks=f.marks;bDraw();
+    const last=k>=e.n||i+2>=M.length;
+    say(exoTag(),same?'✓ Comme le champion !':'Il a joué '+f.label,'<p class="fd '+(p>=2?'good':p?'info':'bad')+'">+'+p+' point'+(p>1?'s':'')+(t?'. '+t:'')+'</p>'+(f.comment?'<p>'+f.comment+'</p>':''),p>=2?'k-good':'',[[last?'Résultat →':'Coup suivant →',async()=>{
+      if(last){exoNext(pts>=k*1.5,'<b>'+pts+' points sur '+k*3+'.</b> '+(pts>=k*2?'Remarquable : tu penses déjà dans la même direction.':pts>=k*1.5?'Très bien, plus de la moitié des points.':pts>=k?'Honorable : ces coups sont parmi les plus difficiles jamais joués.':'Normal pour un premier essai. Relis la leçon, puis recommence dans une semaine.'));return;}
+      document.querySelectorAll('#cbody button').forEach(b=>b.disabled=true);const g=M[i+1];await bPlay(g.from+g.to);if(X.token!==tok)return;i+=2;ask();},1]]);};
+  bReset({eng:new Engine(M[i].fenBefore),orient:e.side,last:i?[M[i-1].from,M[i-1].to]:null,onMove:show});ask();
 }
 /* tenir la nulle : perdu si le moteur obtient une position clairement gagnante ou mate */
 function startTenir(e,tok){
@@ -6703,7 +6856,7 @@ const LEVELS=[
  {n:2,t:'Intermédiaire',e:'environ 800 à 1400 Elo',d:'Le système de Nimzowitsch : développement, colonnes ouvertes, clouage, pion passé, jeu de position.',but:'Avoir un plan à chaque coup.'},
  {n:3,t:'Joueur de club',e:'environ 1400 à 1800 Elo',d:'Le calcul, les finales exactes, ton répertoire (italienne avec les Blancs, 1...e5 et 1...d5 avec les Noirs) et les structures de pions.',but:'Calculer quatre coups, et ne plus gâcher une finale gagnée.'},
  {n:4,t:'Expert',e:'environ 1800 à 2200 Elo',d:'Attaque sur le roque, sacrifices à long terme, déséquilibres, finales techniques, et l’analyse de tes propres parties.',but:'Juger une position, et apprendre seul de chaque partie.'},
- {n:5,t:'Maître',e:'2200 Elo et plus',todo:['Prophylaxie et restriction au plus haut niveau','Préparation d’ouverture personnelle','Étude de parties de champions du monde','Compétition régulière avec un entraîneur']}];
+ {n:5,t:'Maître',e:'à partir de 2200 Elo',d:'Six parties de champions du monde, la défense, les études immortelles, le mat fou et cavalier, et la préparation des tournois.',but:'Penser comme un maître. Le niveau lui-même se gagne ensuite en tournoi.'}];
 const today=()=>new Date().toLocaleDateString('fr-CA');
 let DY=loadK('nimzo_day_v1',{});if(DY.d!==today())DY={d:today(),streak:DY.streak||0,lastd:DY.d,pz:0,cours:0,jeu:0};
 function dayDone(k){if(DY.d!==today())DY={d:today(),streak:DY.streak||0,lastd:DY.d,pz:0,cours:0,jeu:0};
