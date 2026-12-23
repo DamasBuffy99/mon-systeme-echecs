@@ -296,10 +296,10 @@ const LV=[
  ['Sans pitié','Force maximale dans la page',{ms:1500}]];
 const PL=Object.assign({lv:1,col:'w',coach:true,w:0,d:0,l:0},loadK('nimzo_play_v1',{}));
 let G=null;
-function openPlay(){stopPlay();setView('play');buildSidebar();$('stagehead').innerHTML='<span class="sh-ch">Partie d’entraînement</span><span class="sh-p">Jouer contre l’ordinateur</span>';if(G&&!G.over){gShow();return;}
+function openPlay(){stopPlay();setView('play');buildSidebar();$('stagehead').innerHTML='<span class="sh-ch">Partie d’entraînement</span><span class="sh-p">Jouer contre l’ordinateur</span>';AN=null;if(G&&!G.over){gShow();return;}
   G=null;bReset({eng:new Engine(START)});bDraw();ribbon('Nouvelle partie');gSetup();}
 function gSetup(){
-  say('♟ Partie','Prêt à jouer ?','<p>Choisis ton adversaire à droite, puis lance la partie. Joue <b>lentement</b> : une partie réfléchie t’apprend plus que dix parties rapides.</p><p>Le <b>coach</b> te prévient quand un coup perd du matériel, te montre pourquoi, et te laisse le reprendre.</p>','',[['▶ Commencer',()=>gStart(),1]]);
+  say('♟ Partie','Prêt à jouer ?','<p>Choisis ton adversaire à droite, puis lance la partie. Joue <b>lentement</b> : une partie réfléchie t’apprend plus que dix parties rapides.</p><p>Le <b>coach</b> te prévient quand un coup perd du matériel, te montre pourquoi, et te laisse le reprendre.</p>','',[['▶ Commencer',()=>gStart(),1],['🔍 Analyser une partie',()=>anOpen()]]);
   gPanel();
 }
 function gPanel(){
@@ -414,11 +414,10 @@ function gEnd(res,why){
   const E=g.errs.slice().sort((a,b)=>b.q-a.q||a.i-b.i).slice(0,6).sort((a,b)=>a.i-b.i);
   h+=E.length?'<p><b>À revoir.</b> Clique sur une erreur et cherche mieux :</p><div class="errs">'+E.map(x=>'<button class="chip'+(x.q===2?' weak':'')+'" data-i="'+x.i+'">'+(Math.floor(x.i/2)+1)+(x.i%2?'...':'.')+x.san+(x.q===2?'??':'?')+'</button>').join('')+'</div>':(PL.coach?'<p>Le coach n’a relevé aucune erreur importante.</p>':'');
   say('♟ Partie',T,h,res==='w'?'k-good':'k-end',[['↺ Nouvelle partie',()=>{G=null;openPlay();},1]]);
-  document.querySelectorAll('.errs .chip').forEach(b=>b.onclick=()=>gReview(E.find(x=>x.i===+b.dataset.i),res,why));gPanel();
+  document.querySelectorAll('.errs .chip').forEach(b=>b.onclick=()=>{const x=E.find(x=>x.i===+b.dataset.i);gReview(x,g.me,()=>{PL[res]--;bReset({eng:g.eng,orient:g.me,last:g.last});gEnd(res,why);});});gPanel();
 }
-function gReview(x,res,why){
-  const g=G;const back=()=>{PL[res]--;bReset({eng:g.eng,orient:g.me,last:g.last});gEnd(res,why);};
-  bReset({eng:new Engine(x.fen),orient:g.me,can:true,onMove:async u=>{
+function gReview(x,me,back){
+  bReset({eng:new Engine(x.fen),orient:me,can:true,onMove:async u=>{
     B.can=false;await bPlay(u,140);
     if(u===x.best){say('🧑‍🏫 Revue','✓ C’est mieux !','<p><b>'+x.bs+'</b> était le meilleur coup.</p>','k-good',[['← Bilan',back,1]]);return;}
     const san=uciSan(x.fen,[u])[0];let t='';try{const r=B.eng.hasLegal()?await SF.go(B.eng.fen(),{ms:500}):null,a=await SF.go(x.fen,{ms:500});if(r&&cpOf(a[0])+cpOf(r[0])<60)t='<b>'+san+'</b> est également bon !';}catch(e){}
@@ -426,12 +425,55 @@ function gReview(x,res,why){
   bDraw();say('🧑‍🏫 Revue','Rejoue ce moment','<p>Ici, tu as joué <b>'+x.san+'</b>, et l’adversaire pouvait répondre <b>'+x.re.join(' ')+'</b>.</p><p>🎯 Trouve mieux.</p>','',[['← Bilan',back]]);
 }
 
+/* ============ ANALYSER UNE PARTIE (PGN de Lichess, Chess.com…) ============ */
+let AN=null;
+function pgnMoves(t){
+  t=t.replace(/\{[^}]*\}/g,' ').replace(/;[^\n]*/g,' ').replace(/^\s*\[[^\]]*\]\s*$/gm,' ');
+  while(/\([^()]*\)/.test(t))t=t.replace(/\([^()]*\)/g,' '); // variantes
+  const L=t.replace(/\$\d+/g,' ').replace(/\d+\s*\.(\s*\.\.)?/g,' ').replace(/1-0|0-1|1\/2-1\/2|\*/g,' ').split(/\s+/).filter(Boolean);
+  const fr=L.some(m=>/^[CFTD][a-h1-8x]/.test(m)),M={C:'N',F:'B',T:'R',D:'Q',R:'K'};
+  return L.map(m=>fr?m.replace(/^[CFTDR]/,x=>M[x]).replace(/=([CFTD])/,(a,x)=>'='+M[x]):m);
+}
+function anOpen(err,txt){
+  G=null;AN={};const me=PL.anc||'w';bReset({eng:new Engine(START)});bDraw();ribbon('Analyse de partie');$('rtdyn').innerHTML='<span class="badge">🔍 Analyse</span><p class="tipline">Sur <b>Lichess</b> : ouvre la partie, onglet « Partager et exporter », copie le PGN. Sur <b>Chess.com</b> : bouton « Partager », puis « PGN ». La partie reste dans ton navigateur : rien n’est envoyé.</p><p class="tipline">Avant de lancer le moteur, rejoue la partie de tête et cherche <b>toi-même</b> le tournant.</p>';
+  say('🔍 Analyse','Colle ta partie',(err?'<p class="fd bad">'+err+'</p>':'')+'<textarea id="pgn" rows="7" aria-label="Partie au format PGN" placeholder="1. e4 e5 2. Nf3 Nc6 3. Bc4 …"></textarea><p>Je jouais les <label><input type="radio" name="anc" value="w" '+(me==='w'?'checked':'')+'> Blancs</label> <label><input type="radio" name="anc" value="b" '+(me==='b'?'checked':'')+'> Noirs</label></p>','',[['🔍 Analyser',anRun,1],['← Retour',()=>{AN=null;openPlay();}]]);
+  if(txt)$('pgn').value=txt;
+}
+async function anRun(){
+  const txt=$('pgn').value,me=document.querySelector('input[name=anc]:checked').value;PL.anc=me;gSave();
+  const mv=pgnMoves(txt);if(!mv.length){anOpen('Aucun coup trouvé. Colle le texte de la partie, par exemple : 1. e4 e5 2. Nf3',txt);return;}
+  const e=new Engine(START),L=[];
+  if(/\[FEN /i.test(txt)){anOpen('Cette partie ne commence pas de la position de départ : ce cas n’est pas encore pris en charge.',txt);return;}
+  for(let i=0;i<mv.length;i++){const x=findSan(e,mv[i]);if(!x){anOpen('Je n’ai pas compris le coup '+(Math.floor(i/2)+1)+(i%2?'...':'.')+' « '+mv[i].replace(/</g,'')+' ». Vérifie le texte à cet endroit.',txt);return;}
+    const fen=e.fen(),san=frSan(x.san),u=sq(x.r,x.c)+sq(x.m[0],x.m[1])+(x.m[3]?x.m[3].toLowerCase():e.b[x.r][x.c].toUpperCase()==='P'&&(x.m[0]===0||x.m[0]===7)?'q':'');e.doMove(x.r,x.c,x.m);L.push({i,fen,san,u,w:i%2===0,over:!e.hasLegal()});}
+  const A=AN={me,L,errs:[]},end=e.fen(),V=[];
+  for(let i=0;i<=L.length;i++){
+    if(AN!==A||S.view!=='play')return;
+    say('🔍 Analyse','J’étudie la partie…','<p>Position '+Math.min(i+1,L.length)+' sur '+L.length+'.</p><div class="lbar"><i style="width:'+i/L.length*100+'%"></i></div>','',[['Arrêter',()=>anOpen('',txt)]]);
+    if(i===L.length&&L[i-1].over){V.push(null);break;}
+    try{V.push(await SF.go(i<L.length?L[i].fen:end,{ms:320}));}catch(err){anOpen('Moteur indisponible : '+err.message,txt);return;}
+  }
+  if(AN!==A||S.view!=='play')return;
+  let sum=0,n=0;L.forEach((m,i)=>{if((m.w?'w':'b')!==me||(m.over&&!V[i+1]))return;const va=cpOf(V[i][0]),vb=-cpOf(V[i+1][0]),loss=Math.max(0,va-vb),best=V[i][0].pv[0];n++;sum+=Math.min(loss,600);
+    if(best!==m.u&&loss>=90&&va>-700&&vb<900){m.q=loss>=220?2:1;A.errs.push({i,fen:m.fen,u:m.u,san:m.san,best,bs:uciSan(m.fen,[best])[0],re:uciSan(i+1<L.length?L[i+1].fen:end,V[i+1][0].pv,3),q:m.q,loss,why:coachWhy(m.fen,m.u,V[i+1][0])});}});
+  A.end=end;A.avg=n?sum/n/100:0;anShow();
+}
+function anShow(){
+  const A=AN,big=A.errs.filter(x=>x.q===2),first=A.errs.slice().sort((a,b)=>b.loss-a.loss)[0],ph=[0,0,0];A.errs.forEach(x=>ph[x.i<20?0:x.i<60?1:2]++);
+  bReset({eng:new Engine(A.end),orient:A.me});bDraw();ribbon('Analyse terminée');
+  const lab=x=>(Math.floor(x.i/2)+1)+(x.i%2?'...':'.')+x.san+(x.q===2?'??':'?');
+  const w=ph.indexOf(Math.max(...ph));
+  say('🔍 Analyse',A.errs.length?big.length+' grosse(s) erreur(s), '+(A.errs.length-big.length)+' imprécision(s)':'Aucune erreur importante !','<p>Perte moyenne : <b>'+A.avg.toFixed(2)+'</b> pion par coup.'+(A.errs.length>2?' La plupart de tes erreurs sont '+['dans l’<b>ouverture</b>','au <b>milieu de partie</b>','en <b>finale</b>'][w]+'.':'')+'</p>'+(first?'<p>Le tournant probable : <b>'+lab(first)+'</b>. Clique sur chaque coup et <b>cherche mieux</b> avant de voir la réponse :</p><div class="errs">'+A.errs.map(x=>'<button class="chip'+(x.q===2?' weak':'')+'" data-i="'+x.i+'">'+lab(x)+'</button>').join('')+'</div><p class="tipline">Puis écris une phrase dans ton carnet : pourquoi as-tu joué ce coup ?</p>':'<p>Belle partie. Le moteur réfléchit peu de temps par coup : il peut manquer des finesses.</p>'),'k-end',[['Autre partie',()=>anOpen(),1]]);
+  document.querySelectorAll('.errs .chip').forEach(b=>b.onclick=()=>{const x=A.errs.find(x=>x.i===+b.dataset.i);gReview(x,A.me,()=>{AN=A;anShow();});});
+  $('rtdyn').innerHTML='<span class="badge">🔍 Analyse</span><div class="rsec"><h4>La partie</h4><div class="notation">'+A.L.map((m,i)=>(i%2===0?(i/2+1)+'.':'')+'<span class="nm'+(m.q?' q'+m.q:'')+'">'+m.san+(m.q===2?'??':m.q===1?'?':'')+'</span> ').join('')+'</div></div>';
+}
+
 /* ============ PARCOURS (accueil) ============ */
 const LEVELS=[
  {n:1,t:'Débutant',e:'jusqu’à environ 800 Elo',d:'Les pièces, le mat, ne plus rien donner, les premières tactiques.',but:'Finir une partie sans laisser de pièce en prise et mater avec la dame.'},
  {n:2,t:'Intermédiaire',e:'environ 800 à 1400 Elo',d:'Le système de Nimzowitsch : développement, colonnes ouvertes, clouage, pion passé, jeu de position.',but:'Avoir un plan à chaque coup.'},
  {n:3,t:'Joueur de club',e:'environ 1400 à 1800 Elo',d:'Le calcul, les finales exactes, ton répertoire (italienne avec les Blancs, 1...e5 et 1...d5 avec les Noirs) et les structures de pions.',but:'Calculer quatre coups, et ne plus gâcher une finale gagnée.'},
- {n:4,t:'Expert',e:'environ 1800 à 2200 Elo',todo:['Attaque sur le roque et sacrifices positionnels','Déséquilibres : fou contre cavalier, qualité, initiative','Finales techniques complexes','Analyser ses propres parties en profondeur']},
+ {n:4,t:'Expert',e:'environ 1800 à 2200 Elo',d:'Attaque sur le roque, sacrifices à long terme, déséquilibres, finales techniques, et l’analyse de tes propres parties.',but:'Juger une position, et apprendre seul de chaque partie.'},
  {n:5,t:'Maître',e:'2200 Elo et plus',todo:['Prophylaxie et restriction au plus haut niveau','Préparation d’ouverture personnelle','Étude de parties de champions du monde','Compétition régulière avec un entraîneur']}];
 const today=()=>new Date().toLocaleDateString('fr-CA');
 let DY=loadK('nimzo_day_v1',{});if(DY.d!==today())DY={d:today(),streak:DY.streak||0,lastd:DY.d,pz:0,cours:0,jeu:0};

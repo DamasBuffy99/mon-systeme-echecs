@@ -98,6 +98,7 @@ const CHAPTERS=[];
     CHAPTERS.push(ch);
   });
   addLevel(CLUB,'C',3,'Club');
+  addLevel(EXPERT,'E',4,'Expert');
 })();
 
 /* ============ ÉTAT ============ */

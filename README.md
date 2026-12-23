@@ -1,6 +1,6 @@
 # Mon Système : apprendre les échecs
 
-Site d'apprentissage des échecs en français, du débutant au niveau club : cours commentés coup par coup, exercices, 2 919 problèmes et parties contre l'ordinateur avec un coach. Une seule page HTML, sans serveur ; la progression reste dans le navigateur.
+Site d'apprentissage des échecs en français, du débutant au niveau expert : cours commentés coup par coup, exercices, 2 919 problèmes, parties contre l'ordinateur avec un coach et analyse de ses propres parties. Une seule page HTML, sans serveur ; la progression reste dans le navigateur.
 
 ## Modifier le site
 
