@@ -8,7 +8,9 @@ vm.runInContext(rgl+rd('lessons.js')+files.map(rd).join('\n')+rd('debut.js')+rd(
 const two=f=>/K/.test(f.split(' ')[0])&&/k/.test(f.split(' ')[0]);
 const add=(id,d,label,a,b)=>{if(two(a)&&two(b))OUT.push({id,d,label,a,b,over:!new Engine(b).hasLegal()});};
 const parts=[];for(const k in COURSE)COURSE[k].parts.forEach(P=>parts.push(P));DEBUT.concat(CLUB,EXPERT,MAITRE).forEach(c=>c.parts.forEach(P=>parts.push(P)));
-parts.forEach(P=>{try{compilePart(P,1,{n:0}).forEach(f=>{if(f.kind==='move'){if(!P.solo)add(P.id,f.depth,f.label,f.fenBefore,f.fen);}});}catch(e){ERR.push(P.id+' '+e.message);}
+const DEB=new Set(DEBUT.flatMap(c=>c.parts.map(P=>P.id)));
+parts.forEach(P=>{if(!DEB.has(P.id))[P.fen,...P.line.map(x=>x.fen),...(P.exos||[]).map(x=>x.fen)].forEach(f=>{if(f&&!two(f))ERR.push(P.id+' roi manquant '+f);}); // le niveau 1 montre des pièces seules
+ try{compilePart(P,1,{n:0}).forEach(f=>{if(f.kind==='move'){if(!P.solo)add(P.id,f.depth,f.label,f.fenBefore,f.fen);}});}catch(e){ERR.push(P.id+' '+e.message);}
  (P.exos||[]).forEach((x,i)=>{const id=P.id+'.e'+(i+1);
   if(x.k==='coup'){const e=new Engine(x.fen);if(x.sol[0]==='#'){let n=0;for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(e.b[r][c]&&e.color(e.b[r][c])===e.turn)for(const m of e.legalMoves(r,c))if(e.san(r,c,m).endsWith('#'))n++;if(!n)ERR.push(id+' aucun mat');}
    else{const fs=x.sol.map(s=>{const m=findSan(e,s);if(!m){ERR.push(id+' illégal '+s);return null;}const c=e.clone();c.doMove(m.r,m.c,m.m);return c.fen();}).filter(Boolean);if(two(x.fen))EXO.push({id,fen:x.fen,sol:x.sol,after:fs});}}

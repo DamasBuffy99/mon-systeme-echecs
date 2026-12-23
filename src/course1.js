@@ -37,7 +37,7 @@ const COURSE={
     back:"Retiens ceci : <b>...f6 défendait e5 sans rien développer, et affaiblissait le roi.</b> On revient à la position après 2.Cf3. Les Noirs vont choisir une défense qui <i>développe</i>."},
    {v:"2...d6 — solide, mais passif",c:"Autre défense possible : avancer le pion d.",
     line:[
-     {m:'d6',c:"<b>2...d6</b> défend e5 et ouvre la diagonale du fou c8. C'est une vraie ouverture, la défense Philidor. Mais regarde le fou f8 : il est maintenant enfermé derrière les pions d6 et e7. C'est solide, mais un peu passif.",
+     {m:'d6',c:"<b>2...d6</b> défend e5 et ouvre la diagonale du fou c8. C'est une vraie ouverture, la défense Philidor. Mais regarde le fou f8 : il est maintenant enfermé derrière le pion d6. C'est solide, mais un peu passif.",
       marks:['f8:y'],arrows:['c8g4:b']}],
     back:"On peut faire mieux : défendre e5 <b>avec une pièce qui se développe</b>. Retour à la partie."},
    {m:'Nc6',c:"<b>2...Cc6 !</b> Voilà la bonne défense. Le cavalier protège e5 tout en sortant vers le centre. Un coup, deux fonctions.",arrows:['c6e5:g']},
@@ -55,7 +55,7 @@ const COURSE={
     arrows:['d2d4:b','c3d4:g']},
    {m:'Nf6',c:"<b>4...Cf6</b> : les Noirs développent et attaquent e4. Ils appliquent eux aussi la règle 1.2.",arrows:['f6e4:r']},
    {m:'d4',c:"<b>5.d4 !</b> Le pion attaque e5, et le fou c5 est aussi visé. Les Blancs passent à l'action au centre.",arrows:['d4e5:r','d4c5:r']},
-   {m:'exd4',c:"<b>5...exd4</b> : les Noirs prennent, c'est forcé."},
+   {m:'exd4',c:"<b>5...exd4</b> : les Noirs prennent. C'est la bonne réponse : leur pion e5 et leur fou c5 étaient attaqués tous les deux."},
    {m:'cxd4',c:"<b>6.cxd4</b> : voilà le rêve des Blancs. Deux pions centraux côte à côte, e4 et d4, et le fou c5 attaqué doit reculer.",
     marks:['e4:g','d4:g'],arrows:['d4c5:r'],
     rule:{t:"Le centre de pions",x:"Deux pions centraux côte à côte (comme e4 et d4) contrôlent les meilleures cases et chassent les pièces adverses. Mais ce centre n'est fort que si tes pièces le soutiennent."}},

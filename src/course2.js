@@ -49,7 +49,7 @@ Object.assign(COURSE,{
    {m:'Rxd2',c:"<b>14...Txd2</b> : les Noirs échangent."},
    {m:'Rxd2',c:"<b>15.Txd2</b> : la tour blanche reste maîtresse de la colonne d. La tour noire h8 ne peut toujours pas la contester : son roi lui bloque le passage.",
     arrows:['d2d8:g'],marks:['h8:r','e8:y']},
-   {c:"<b>Bilan.</b> Les Blancs possèdent la seule colonne ouverte. Aucune tour noire ne peut venir s'y opposer tout de suite. C'est un petit avantage, mais un avantage <b>durable</b>, comme les aime Nimzowitsch."}],
+   {c:"<b>Bilan.</b> Les Blancs possèdent la seule colonne ouverte. Aucune tour noire ne peut venir s'y opposer tout de suite. C'est un atout <b>durable</b>, comme les aime Nimzowitsch. Attention, il ne gagne pas la partie à lui seul : les Noirs ont la paire de fous en échange, et la position reste équilibrée."}],
   outro:"On prend la colonne ouverte en premier, si possible avec un gain de temps (9.Td1+). On la garde en doublant les tours. Et on vérifie toujours si l'adversaire a bien une deuxième tour pour la contester."},
 
  /* ---------- 2.2 ---------- */
@@ -130,7 +130,7 @@ Object.assign(COURSE,{
    {m:'axb5',c:"<b>15.axb5</b> : la colonne a s'est ouverte au passage."},
    {m:'Bd7',c:"<b>15...Fd7</b>."},
    {m:'bxc6',c:"<b>16.bxc6</b> : l'échange décisif."},
-   {m:'bxc6',c:"<b>16...bxc6</b>. Résultat : la <b>colonne b est ouverte</b>, et le pion c6 est devenu faible. Il est isolé derrière ses voisins et ne peut plus être protégé par un pion.",
+   {m:'bxc6',c:"<b>16...bxc6</b>. Résultat : la <b>colonne b est ouverte</b>, et le pion c6 est devenu faible. Il n'a plus de pion à côté de lui pour le protéger, et il est en retard sur le pion d5.",
     marks:['c6:r'],arrows:['b1b7:g'],
     rule:{t:"Créer une colonne ouverte",x:"S'il n'y a pas de colonne ouverte, crée-la : place ta tour derrière un pion, puis avance ce pion pour l'échanger. La colonne s'ouvre devant ta tour."}},
    {m:'Rb7',c:"<b>17.Tb7 !</b> La tour prend la colonne qu'elle s'est ouverte et arrive directement sur la <b>7e rangée</b>. Elle attaque le fou d7.",
@@ -187,7 +187,7 @@ Object.assign(COURSE,{
    {m:'Rdd7',c:"<b>2.Tdd7 !</b> La deuxième tour rejoint la première. Menace : <b>Txg7+</b>, suivi d'un mat.",
     arrows:['d7g7:r','c7g7:r'],
     rule:{t:"Deux tours sur la 7e",x:"Deux tours doublées sur la 7e rangée sont une arme terrible : elles se protègent l'une l'autre et peuvent mater le roi sur sa dernière rangée."}},
-   {m:'h6?',c:"<b>2...h6 ?</b> : les Noirs donnent une case de fuite à leur roi… Ça ne suffit pas. (Seul 2...Rh8 évitait le mat.)",marks:['h7:y']},
+   {m:'h6?',c:"<b>2...h6 ?</b> : les Noirs donnent une case de fuite à leur roi… Ça ne suffit pas. (Il fallait bouger le roi en h8 ou une tour, par exemple 2...Tfc8 : les Noirs perdent des pions, mais ils ne sont pas mat.)",marks:['h7:y']},
    {m:'Rxg7+',c:"<b>3.Txg7+ !</b> La tour prend le pion avec échec. Elle ne peut pas être prise : l'autre tour la protège le long de la 7e rangée.",arrows:['c7g7:g'],mate:3},
    {m:'Kh8',c:"<b>3...Rh8</b> : seule case (f8 est occupée par la tour noire)."},
    {m:'Rh7+',c:"<b>4.Th7+</b> : la tour glisse en h7 avec échec."},

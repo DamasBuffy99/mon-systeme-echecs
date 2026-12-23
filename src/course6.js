@@ -54,7 +54,7 @@ Object.assign(COURSE,{
      {m:'Qxb4',c:"<b>9.Dxb4</b>."},
      {m:'Bxb4+',c:"<b>9...Fxb4+</b> : les dames ont disparu, et avec elles l'attaque. Les Blancs ont un pion de plus et de bonnes chances de gagner : ce n'est <b>pas</b> une erreur, le moteur l'approuve. Mais la partie devient longue."}],
     back:"Morphy préfère garder l'initiative plutôt que gagner un pion. Retour à la partie."},
-   {m:'Nc3!',c:"<b>8.Cc3 !</b> Morphy choisit l'attaque plutôt que le pion. Les Blancs ont maintenant 4 pièces actives."},
+   {m:'Nc3!',c:"<b>8.Cc3 !</b> Morphy choisit l'attaque plutôt que le pion. Les Blancs ont maintenant 3 pièces actives, et une quatrième arrive."},
    {m:'c6',c:"<b>8...c6</b> : les Noirs protègent b7 et d5."},
    {m:'Bg5',c:"<b>9.Fg5</b> : le fou cloue le cavalier f6 contre la dame e7. Toutes les pièces mineures blanches sont sorties.",arrows:['g5e7:r'],marks:['f6:y']},
    {m:'b5?',c:"<b>9...b5 ?</b> Les Noirs attaquent le fou c4, avec un roi encore au centre et presque rien de développé.",marks:['e8:y']},

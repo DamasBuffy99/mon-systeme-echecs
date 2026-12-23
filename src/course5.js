@@ -22,7 +22,7 @@ Object.assign(COURSE,{
    {m:'Kh8',c:"<b>5...Rh8</b>."},
    {m:'Rg5+',c:"<b>6.Tg5+ !</b> Cette fois, la tour recule sur la 5e rangée, toujours avec échec à la découverte. Elle vise maintenant la dame b5.",arrows:['f6h8:r','g5b5:r']},
    {m:'Kh7',c:"<b>6...Rh7</b> : forcé."},
-   {m:'Rxb5',c:"<b>7.Txb5</b> : la dame tombe. Bilan du moulin : trois pions et une dame gagnés, sans que les Noirs aient pu jouer un seul coup libre. Les Blancs, qui étaient perdus, ont maintenant l'avantage.",marks:['b5:g']}],
+   {m:'Rxb5',c:"<b>7.Txb5</b> : la dame tombe. Bilan du moulin : trois pions et une dame gagnés, sans que les Noirs aient pu jouer un seul coup libre. Les Blancs, qui semblaient perdus, ont maintenant un avantage décisif.",marks:['b5:g']}],
   outro:"Une batterie pièce avant + pièce arrière dirigée vers le roi est une arme redoutable : chaque fois que la pièce avant bouge, elle peut prendre quelque chose, car l'adversaire doit parer l'échec."},
 
  /* ---------- 8.2 ---------- */
@@ -171,7 +171,7 @@ Object.assign(COURSE,{
      {m:'Ne4',c:"<b>9...Ce4</b>. Les Noirs ont éliminé le cavalier, mais ils ont donné leur <b>bon</b> fou, celui des cases noires. Il leur reste le fou c8, enfermé derrière leurs pions placés sur des cases blanches.",marks:['c8:r']}],
     back:"Se débarrasser d'un cavalier sur une case faible coûte souvent un bon fou. Dans la partie, les Noirs roquent."},
    {m:'O-O',c:"<b>8...0-0</b>."},
-   {m:'Bf4',c:"<b>9.Ff4</b> : le fou soutient le cavalier et propose l'échange du fou d6, le seul défenseur des cases noires. Tout le plan des Blancs tourne autour de la case e5.",
+   {m:'Bf4',c:"<b>9.Ff4</b> : le fou soutient le cavalier et propose l'échange du fou d6, le meilleur défenseur des cases noires. Tout le plan des Blancs tourne autour de la case e5.",
     arrows:['f4d6:r'],marks:['e5:g']}],
   outro:"Avant de pousser un pion, regarde les cases qu'il ne pourra plus jamais défendre. Chez l'adversaire, repère ces cases faibles et installe-y tes pièces."},
 
@@ -184,14 +184,14 @@ Object.assign(COURSE,{
    {v:"1.Fxc6 — abîmer les pions ?",c:"On peut donner un fou pour doubler les pions noirs. Est-ce une bonne affaire ?",
     line:[
      {m:'Bxc6',c:"<b>1.Fxc6</b>."},
-     {m:'bxc6',c:"<b>1...bxc6</b>. Les pions noirs sont abîmés, c'est vrai. Mais les Blancs n'ont plus qu'un fou de cases foncées, et toutes les cases <b>claires</b> appartiennent maintenant aux Noirs.",marks:['d5:r','c4:r','e4:r']}],
+     {m:'bxc6',c:"<b>1...bxc6</b>. Les pions noirs sont abîmés, c'est vrai. Mais les Blancs n'ont plus qu'un fou de cases foncées : ils n'ont plus de fou pour contrôler les cases <b>claires</b>, et le cavalier noir pourra s'y installer.",marks:['d5:r','c4:r','e4:r']}],
     back:"L'échange n'est pas une gaffe, mais il transforme un avantage durable en un autre, plus petit. La règle : ne donne pas la paire de fous <b>sans bonne raison</b>."},
    {m:'Kf1',c:"<b>1.Rf1 !</b> On garde les deux fous et on amène le roi : en finale, c'est une pièce active.",arrows:['f1e2:b'],
     rule:{t:"La paire de fous",x:"Deux fous ensemble couvrent toutes les cases et dominent les positions ouvertes. Ne les sépare pas sans une bonne raison."}},
    {m:'Kf8',c:"<b>1...Rf8</b> : les Noirs font de même."},
    {m:'Ke2',c:"<b>2.Re2</b>."},
    {m:'Nd7',c:"<b>2...Cd7</b> : le cavalier cherche une case. Il a besoin de plusieurs coups pour changer d'aile."},
-   {m:'Bd5',c:"<b>3.Fd5 !</b> Un seul coup, et le fou vise à la fois b7 et f7, <b>sur les deux ailes</b>. Voilà la différence entre un fou et un cavalier.",arrows:['d5b7:r','d5f7:r']},
+   {m:'Bd5',c:"<b>3.Fd5 !</b> Un seul coup, et le fou agit <b>sur les deux ailes</b> : il attaque f7 d'un côté, et de l'autre le cavalier c6, avec le pion b7 derrière lui. Voilà la différence entre un fou et un cavalier.",arrows:['d5b7:r','d5f7:r']},
    {m:'Ke7',c:"<b>3...Re7</b>. Les Noirs tiennent, mais ils défendent. Les Blancs peuvent améliorer leur position longtemps sans aucun risque."}],
   outro:"Position ouverte, pions sur les deux ailes : les deux fous sont chez eux. Position fermée : ce sont les cavaliers qui prennent le dessus."}
  ]}

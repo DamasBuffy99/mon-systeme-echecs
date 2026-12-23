@@ -144,7 +144,7 @@ Object.assign(COURSE,{
    {m:'Ke2',c:"<b>3.Re2</b>."},
    {m:'Kd6',c:"<b>3...Rd6</b>."},
    {m:'Kd2',c:"<b>4.Rd2</b>."},
-   {m:'Kd5',c:"<b>4...Rd5</b> : le roi noir protège son pion, mais celui-ci ne pourra plus jamais avancer. Les Blancs, qui ont une pièce contre un pion, pourront ensuite gagner tranquillement avec leur majorité à l'aile roi.",
+   {m:'Kd5',c:"<b>4...Rd5</b> : le roi noir protège son pion, mais celui-ci ne pourra plus jamais avancer. Les Blancs, qui ont une pièce contre un pion, pourront ensuite gagner tranquillement grâce à cette pièce de plus.",
     marks:['d4:y','d3:g']}],
   outro:"Un pion passé adverse se neutralise par le blocus : une pièce juste devant lui, idéalement un cavalier. Une fois bloqué, le pion n'est plus une menace."},
 

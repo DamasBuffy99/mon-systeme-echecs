@@ -58,7 +58,7 @@ Object.assign(COURSE,{
      {m:'Nxd5!',c:"<b>6...Cxd5 !</b> Il reprend quand même ! Le clouage n'était que relatif."},
      {m:'Bxd8',c:"<b>7.Fxd8</b> : les Blancs prennent la dame…"},
      {m:'Bb4+',c:"<b>7...Fb4+ !</b> … mais les Noirs donnent d'abord un échec.",arrows:['b4e1:r']},
-     {m:'Qd2',c:"<b>8.Dd2</b> : seule parade raisonnable."},
+     {m:'Qd2',c:"<b>8.Dd2</b> : c'est le seul coup légal."},
      {m:'Bxd2+',c:"<b>8...Fxd2+</b> : les Noirs prennent la dame blanche."},
      {m:'Kxd2',c:"<b>9.Rxd2</b>."},
      {m:'Kxd8',c:"<b>9...Rxd8</b> : les Noirs ont récupéré leur dame en échange. Bilan : ils ont une pièce de plus. C'est le <b>piège de l'éléphant</b>.",marks:['d5:g']}],
