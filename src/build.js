@@ -14,6 +14,11 @@ const sf=fs.readFileSync(path.join(ROOT,'outils/node_modules/stockfish/bin/stock
 const init=`
 /* init */
 (function(){
+  const va=(/[?&]aller=(\\w+)/.exec(location.search)||[])[1]; // raccourcis de l'icône (appui long)
+  if(va)try{history.replaceState(null,'',location.pathname);}catch(e){}
+  if(va==='lecon'){const x=nextLesson()||[0,0];openPart(x[0],x[1]);return;}
+  if(va==='problemes'){openPuzzles();return;}
+  if(va==='jouer'){openPlay();return;}
   const l=loadK('nimzo_last_v2',null);
   if(l&&l.v==='exercise'&&LESSONS[l.li]){loadLesson(l.li);return;}
   if(l&&l.v==='course')for(let c=0;c<CHAPTERS.length;c++){const p=CHAPTERS[c].parts.findIndex(P=>P.id===l.id);if(p>=0){openPart(c,p);return;}}
@@ -23,5 +28,9 @@ const init=`
 const js=data+rd('puzzles.js')+'\n'+app.replace('/* ============ COMMANDES','/*APP2*/\n/* ============ COMMANDES').split('/*APP2*/').join('\n'+rd('app2.js')+'\n')+'\n'+synth+init;
 const html=rd('head.html')+'\n<script type="text/plain" id="sfsrc">'+sf+'</script>\n<script>\n'+js+'</script>\n</body>\n</html>\n';
 fs.writeFileSync(OUT,html);
-fs.mkdirSync(path.join(ROOT,'public'),{recursive:true});fs.writeFileSync(path.join(ROOT,'public/index.html'),html); // version en ligne
+fs.mkdirSync(path.join(ROOT,'public'),{recursive:true});
+// version en ligne : la même page, plus ce qui la rend installable sur téléphone (icônes : python outils/icones.py)
+const PWA=path.join(__dirname,'pwa'),tete='<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#262420">\n<link rel="apple-touch-icon" href="icone-apple-180.png">\n<meta name="apple-mobile-web-app-title" content="Mon Système">\n<script>\n'+fs.readFileSync(path.join(PWA,'installer.js'),'utf8')+'</script>\n<title>';
+fs.writeFileSync(path.join(ROOT,'public/index.html'),html.replace('<title>',()=>tete));
+for(const f of ['manifest.webmanifest','sw.js'])fs.copyFileSync(path.join(PWA,f),path.join(ROOT,'public',f));
 console.log(ctx.n+' leçons valides. Écrit :',OUT,(fs.statSync(OUT).size/1e6).toFixed(1),'Mo');

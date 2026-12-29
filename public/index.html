@@ -5,6 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Apprendre les échecs pas à pas, du débutant au niveau maître : cours commentés, exercices, problèmes et parties avec un coach.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23262420'/%3E%3Ctext x='32' y='49' font-size='46' text-anchor='middle' fill='%23c9a14a'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#262420">
+<link rel="apple-touch-icon" href="icone-apple-180.png">
+<meta name="apple-mobile-web-app-title" content="Mon Système">
+<script>
+/* ============ INSTALLATION SUR TÉLÉPHONE ============ (version en ligne seulement) */
+(function(){
+  const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  let invite=null,cache=false;try{cache=localStorage.getItem('nimzo_install')==='non';}catch(e){}
+  if('serviceWorker'in navigator&&(location.protocol==='https:'||/[?&]sw=1/.test(location.search)))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+  if(app&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+  window.carteInstall=function(){
+    if(app||cache||!(invite||ios))return '';
+    return '<section class="card" id="cinstall" style="margin-bottom:14px"><h2>📱 Sur ton écran d’accueil</h2><p class="hsub">'+(invite?'Installe l’école comme une appli : une icône, le plein écran, et ça marche sans connexion.':'Dans Safari : touche <b>Partager</b>, puis <b>Sur l’écran d’accueil</b>. Fais-le avant de commencer : sur iPhone, l’appli garde sa propre progression.')+'</p><div class="endbtns">'+(invite?'<button class="primary" onclick="installer()">Installer</button>':'')+'<button onclick="pasInstaller()">Plus tard</button></div></section>';
+  };
+  const retire=()=>{const c=document.getElementById('cinstall');if(c)c.remove();};
+  window.pasInstaller=()=>{cache=true;try{localStorage.setItem('nimzo_install','non');}catch(e){}retire();};
+  window.installer=async()=>{const i=invite;if(!i)return;invite=null;i.prompt();await i.userChoice;retire();};
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();invite=e;retire();const h=document.querySelector('#home .hgrid'),t=window.carteInstall();if(h&&t)h.insertAdjacentHTML('beforebegin',t);});
+  addEventListener('appinstalled',()=>{invite=null;cache=true;retire();});
+})();
+</script>
 <title>Mon Système — École d'échecs de Nimzowitsch</title>
 <style>
   :root{
@@ -6870,7 +6893,7 @@ function openHome(){
   const nx=nextLesson(),due=dueList().length,first=!watched.size&&!trained.size&&!PS.n;
   const P=nx&&CHAPTERS[nx[0]].parts[nx[1]];
   const tick=(ok,t,s,b)=>'<div class="task'+(ok?' ok':'')+'"><i>'+(ok?'✓':'')+'</i><div><b>'+t+'</b><span>'+s+'</span></div>'+b+'</div>';
-  let h='<div class="hgrid"><section class="card today"><h2>'+(first?'Bienvenue !':'Ta séance du jour')+'</h2><p class="hsub">'+(first?'On part de zéro et on monte marche par marche. Une séance fait environ 30 minutes.':(DY.streak>1?'🔥 '+DY.streak+' jours de suite. ':'')+'La régularité compte plus que la durée.')+'</p>'+
+  let h=(window.carteInstall?carteInstall():'')+'<div class="hgrid"><section class="card today"><h2>'+(first?'Bienvenue !':'Ta séance du jour')+'</h2><p class="hsub">'+(first?'On part de zéro et on monte marche par marche. Une séance fait environ 30 minutes.':(DY.streak>1?'🔥 '+DY.streak+' jours de suite. ':'')+'La régularité compte plus que la durée.')+'</p>'+
    tick(DY.cours>0,P?P.title:'Tous les cours sont terminés',P?CHAPTERS[nx[0]].label:'Refais tes chapitres préférés','<button class="primary" onclick="'+(nx?'openPart('+nx[0]+','+nx[1]+')':'openPart(0,0)')+'">'+(first?'Commencer':'Leçon')+'</button>')+
    (due?tick(false,due+' problème(s) à revoir','Ceux que tu as ratés, au bon moment','<button onclick="openPuzzles(\'rev\')">Réviser</button>'):'')+
    tick(DY.pz>=10,'10 problèmes',Math.min(DY.pz,10)+' / 10 aujourd’hui · ta cote : '+PS.r,'<button onclick="openPuzzles(\'niveau\')">Résoudre</button>')+
@@ -7010,6 +7033,11 @@ document.getElementById('synth').onclick=(e)=>{ if(e.target.id==='synth') closeS
 
 /* init */
 (function(){
+  const va=(/[?&]aller=(\w+)/.exec(location.search)||[])[1]; // raccourcis de l'icône (appui long)
+  if(va)try{history.replaceState(null,'',location.pathname);}catch(e){}
+  if(va==='lecon'){const x=nextLesson()||[0,0];openPart(x[0],x[1]);return;}
+  if(va==='problemes'){openPuzzles();return;}
+  if(va==='jouer'){openPlay();return;}
   const l=loadK('nimzo_last_v2',null);
   if(l&&l.v==='exercise'&&LESSONS[l.li]){loadLesson(l.li);return;}
   if(l&&l.v==='course')for(let c=0;c<CHAPTERS.length;c++){const p=CHAPTERS[c].parts.findIndex(P=>P.id===l.id);if(p>=0){openPart(c,p);return;}}

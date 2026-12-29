@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "Mon Système — École d'échecs",
+  "short_name": "Mon Système",
+  "description": "Apprendre les échecs pas à pas, du débutant au niveau maître.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1c1a17",
+  "theme_color": "#262420",
+  "categories": ["education", "games"],
+  "icons": [
+    {"src": "icone-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icone-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icone-masque-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Ma leçon du jour", "short_name": "Leçon", "url": "./?aller=lecon", "icons": [{"src": "icone-192.png", "sizes": "192x192"}]},
+    {"name": "Résoudre des problèmes", "short_name": "Problèmes", "url": "./?aller=problemes", "icons": [{"src": "icone-192.png", "sizes": "192x192"}]},
+    {"name": "Jouer une partie", "short_name": "Jouer", "url": "./?aller=jouer", "icons": [{"src": "icone-192.png", "sizes": "192x192"}]}
+  ]
+}

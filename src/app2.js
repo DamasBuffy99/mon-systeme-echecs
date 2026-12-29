@@ -503,7 +503,7 @@ function openHome(){
   const nx=nextLesson(),due=dueList().length,first=!watched.size&&!trained.size&&!PS.n;
   const P=nx&&CHAPTERS[nx[0]].parts[nx[1]];
   const tick=(ok,t,s,b)=>'<div class="task'+(ok?' ok':'')+'"><i>'+(ok?'✓':'')+'</i><div><b>'+t+'</b><span>'+s+'</span></div>'+b+'</div>';
-  let h='<div class="hgrid"><section class="card today"><h2>'+(first?'Bienvenue !':'Ta séance du jour')+'</h2><p class="hsub">'+(first?'On part de zéro et on monte marche par marche. Une séance fait environ 30 minutes.':(DY.streak>1?'🔥 '+DY.streak+' jours de suite. ':'')+'La régularité compte plus que la durée.')+'</p>'+
+  let h=(window.carteInstall?carteInstall():'')+'<div class="hgrid"><section class="card today"><h2>'+(first?'Bienvenue !':'Ta séance du jour')+'</h2><p class="hsub">'+(first?'On part de zéro et on monte marche par marche. Une séance fait environ 30 minutes.':(DY.streak>1?'🔥 '+DY.streak+' jours de suite. ':'')+'La régularité compte plus que la durée.')+'</p>'+
    tick(DY.cours>0,P?P.title:'Tous les cours sont terminés',P?CHAPTERS[nx[0]].label:'Refais tes chapitres préférés','<button class="primary" onclick="'+(nx?'openPart('+nx[0]+','+nx[1]+')':'openPart(0,0)')+'">'+(first?'Commencer':'Leçon')+'</button>')+
    (due?tick(false,due+' problème(s) à revoir','Ceux que tu as ratés, au bon moment','<button onclick="openPuzzles(\'rev\')">Réviser</button>'):'')+
    tick(DY.pz>=10,'10 problèmes',Math.min(DY.pz,10)+' / 10 aujourd’hui · ta cote : '+PS.r,'<button onclick="openPuzzles(\'niveau\')">Résoudre</button>')+
